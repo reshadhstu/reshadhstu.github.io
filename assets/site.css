@@ -34,3 +34,6 @@
 @media(max-width:430px){.rx-in{padding:10px 12px;gap:8px}.rx-lg{gap:6px}.rx-lg img{width:26px;height:28px}.rx-lg span{font-size:18px}.rx-ln{gap:0}.rx-ln a{padding:6px 6px;font-size:11.5px}}
 @media(max-width:350px){.rx-lg span{display:none}.rx-ln a{padding:6px 5px}}
 html,body{overflow-x:clip}
+
+*{-webkit-tap-highlight-color:transparent}
+a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important}
