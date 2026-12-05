@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="format-detection" content="telephone=no,email=no,address=no"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--c:#00f0ff;--m:#ff2bd6;--v:#8b5cff;--y:#ffd84d;--g:#39ff88;--o:#ff7a2b;--bg:#000000;--t:#e9f4ff;--mu:#93a4b8}
@@ -387,7 +387,7 @@ function type(){var w=roles[ri];tw.textContent=w.slice(0,ci);if(!del&&ci<w.lengt
 type();
 /* hero particles */
 var cv=document.getElementById('bg'),cx=cv.getContext('2d'),P=[],W,H,cols=['#00f0ff','#ff2bd6','#8b5cff','#ffd84d','#39ff88'];
-function rs(){W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight;P=[];var n=Math.min(70,Math.floor(W*H/12000));for(var i=0;i<n;i++)P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4,r:Math.random()*2+1,c:cols[i%5]})}
+function rs(){var w=cv.offsetWidth,h=cv.offsetHeight;if(w===W&&h===H)return;var ow=W;W=cv.width=w;H=cv.height=h;if(P.length&&ow){P.forEach(function(p){p.x=Math.min(p.x*W/ow,W);if(p.y>H)p.y=Math.random()*H});return}P=[];var n=Math.min(70,Math.floor(W*H/12000));for(var i=0;i<n;i++)P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4,r:Math.random()*2+1,c:cols[i%5]})}
 var mx=-1e3,my=-1e3;
 function fr(){cx.clearRect(0,0,W,H);for(var i=0;i<P.length;i++){var p=P[i];p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;var dx=p.x-mx,dy=p.y-my,d=Math.hypot(dx,dy);if(d<120){p.x+=dx/d*1.5;p.y+=dy/d*1.5}
 cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fillStyle=p.c;cx.shadowBlur=12;cx.shadowColor=p.c;cx.fill();

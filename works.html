@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="format-detection" content="telephone=no,email=no,address=no"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--c:#00f0ff;--m:#ff2bd6;--v:#8b5cff;--y:#ffd84d;--g:#39ff88;--bg:#000;--t:#e9f4ff;--mu:#93a4b8;--F:Orbitron,'Segoe UI',system-ui,sans-serif}
@@ -220,7 +220,7 @@ render();
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.querySelectorAll('[data-to]').forEach(function(el){var to=+el.dataset.to,t0=null;function f(t){t0=t0||t;var p=Math.min((t-t0)/1400,1);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)});io.unobserve(e.target)}})},{threshold:.2});io.observe(document.getElementById('stats'));
 /* particles */
 var cv=document.getElementById('bg'),cx=cv.getContext('2d'),P=[],W,H,cols=['#00f0ff','#ff2bd6','#8b5cff','#ffd84d','#39ff88'],R=matchMedia('(prefers-reduced-motion:reduce)').matches;
-function rs(){W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight;P=[];for(var i=0;i<40;i++)P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,r:Math.random()*1.8+.8,c:cols[i%5]})}
+function rs(){var w=cv.offsetWidth,h=cv.offsetHeight;if(w===W&&h===H)return;var ow=W;W=cv.width=w;H=cv.height=h;if(P.length&&ow){P.forEach(function(p){p.x=Math.min(p.x*W/ow,W);if(p.y>H)p.y=Math.random()*H});return}P=[];for(var i=0;i<40;i++)P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,r:Math.random()*1.8+.8,c:cols[i%5]})}
 function fr(){cx.clearRect(0,0,W,H);P.forEach(function(p){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fillStyle=p.c;cx.shadowBlur=10;cx.shadowColor=p.c;cx.fill()});if(!R)requestAnimationFrame(fr)}
 rs();fr();addEventListener('resize',rs);addEventListener('resize',function(){if((innerWidth<=700?8:9)!=PS){close();render()}});
 })();

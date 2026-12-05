@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html><head><meta charset="utf-8"><meta name="format-detection" content="telephone=no,email=no,address=no"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{--c:#00f0ff;--m:#ff2bd6;--v:#8b5cff;--y:#ffd84d;--F:Orbitron,'Segoe UI',system-ui,sans-serif}
@@ -51,7 +51,7 @@ h1{font-family:var(--F);font-weight:900;font-size:50px;line-height:1.05;backgrou
 (function(){var cmds=['git log --oneline --lessons','unity -profile --fix-ANRs','cat ideas/next-game.md'],i=0,c=0,d=0,el=document.getElementById('t');
 function ty(){var s=cmds[i];el.textContent=s.slice(0,c);if(!d&&c<s.length){c++;setTimeout(ty,60)}else if(!d){d=1;setTimeout(ty,1500)}else if(c>0){c--;setTimeout(ty,25)}else{d=0;i=(i+1)%cmds.length;setTimeout(ty,250)}}ty();
 var cv=document.getElementById('bg'),cx=cv.getContext('2d'),P=[],W,H,cols=['#00f0ff','#ff2bd6','#8b5cff','#ffd84d','#39ff88'],R=matchMedia('(prefers-reduced-motion:reduce)').matches;
-function rs(){W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight;P=[];for(var k=0;k<30;k++)P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,r:Math.random()*1.6+.8,c:cols[k%5]})}
+function rs(){var w=cv.offsetWidth,h=cv.offsetHeight;if(w===W&&h===H)return;var ow=W;W=cv.width=w;H=cv.height=h;if(P.length&&ow){P.forEach(function(p){p.x=Math.min(p.x*W/ow,W);if(p.y>H)p.y=Math.random()*H});return}P=[];for(var k=0;k<30;k++)P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,r:Math.random()*1.6+.8,c:cols[k%5]})}
 function fr(){cx.clearRect(0,0,W,H);P.forEach(function(p){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fillStyle=p.c;cx.shadowBlur=10;cx.shadowColor=p.c;cx.fill()});if(!R)requestAnimationFrame(fr)}
 rs();fr();addEventListener('resize',rs)})();
 </script><section class="pl-wrap" id="posts"></section>
