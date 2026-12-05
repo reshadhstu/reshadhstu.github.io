@@ -24,8 +24,9 @@ h1{font-family:var(--F);font-weight:900;font-size:50px;line-height:1.05;backgrou
 .dot{width:10px;height:10px;border-radius:50%;background:var(--g);box-shadow:0 0 12px var(--g);animation:pl 1.6s ease-in-out infinite}
 @keyframes pl{50%{opacity:.35}}
 form{position:relative;padding:28px;border-radius:22px;border:1px solid rgba(255,255,255,.1);background:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.012));box-shadow:0 0 60px -22px rgba(139,92,255,.7);overflow:hidden}
-form:before{content:"";position:absolute;left:50%;top:50%;width:max(260%,1400px);aspect-ratio:1;border-radius:50%;background:conic-gradient(from 0deg,transparent,rgba(0,240,255,.12),transparent 30%,rgba(255,43,214,.12),transparent 60%,transparent);filter:blur(24px);animation:ctaspin 14s linear infinite;pointer-events:none}
-@keyframes ctaspin{from{transform:translate(-50%,-50%) rotate(0)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+form:before{content:"";position:absolute;inset:0;border-radius:inherit;background:conic-gradient(from var(--ang) at 50% 50%,transparent 0deg,rgba(0,240,255,.12) 60deg,transparent 120deg,transparent 180deg,rgba(255,43,214,.12) 240deg,transparent 300deg);animation:angspin 12s linear infinite;pointer-events:none}
+@property --ang{syntax:"<angle>";initial-value:0deg;inherits:false}
+@keyframes angspin{to{--ang:360deg}}
 @keyframes sp{to{transform:rotate(360deg)}}
 form>*{position:relative}
 form h2{font-family:var(--F);font-size:20px;margin-bottom:6px}

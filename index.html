@@ -142,8 +142,9 @@ section{position:relative;z-index:1;padding:44px 28px;max-width:980px;margin:0 a
 
 /* CONTACT */
 .cta{text-align:center;padding:54px 30px;position:relative;overflow:hidden}
-.cta:before{content:"";position:absolute;left:50%;top:50%;width:max(260%,1400px);aspect-ratio:1;border-radius:50%;background:conic-gradient(from 0deg,transparent,rgba(0,240,255,.18),transparent 30%,rgba(255,43,214,.18),transparent 60%,transparent);filter:blur(24px);animation:ctaspin 14s linear infinite;pointer-events:none}
-@keyframes ctaspin{from{transform:translate(-50%,-50%) rotate(0)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+.cta:before{content:"";position:absolute;inset:0;border-radius:inherit;background:conic-gradient(from var(--ang) at 50% 50%,transparent 0deg,rgba(0,240,255,.18) 60deg,transparent 120deg,transparent 180deg,rgba(255,43,214,.18) 240deg,transparent 300deg);animation:angspin 12s linear infinite;pointer-events:none}
+@property --ang{syntax:"<angle>";initial-value:0deg;inherits:false}
+@keyframes angspin{to{--ang:360deg}}
 .cta>*{position:relative}
 .cta .h{font-size:38px;margin-bottom:14px}
 .cta p{color:#c8d6e5;max-width:520px;margin:0 auto 26px;line-height:1.6}
