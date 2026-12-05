@@ -30,7 +30,7 @@ window.SITE = {
     footer: function () {
       document.currentScript.insertAdjacentHTML('afterend',
         '<footer class="rx-ft"><div class="rx-fl"></div><div class="rx-fw">' +
-        '<div><a class="rx-lg rx-flg2" href="index.html" aria-label="Portfolio home"><img src="assets/logo.svg" alt="" width="38" height="40"><span>PORTFOLIO</span></a><p class="rx-tg">' + S.tagline + '</p></div>' +
+        '<div><div class="rx-flg">RESHAD</div><p class="rx-tg">' + S.tagline + '</p></div>' +
         '<div class="rx-ls"><div class="rx-h6">NAVIGATE</div>' + menu(0) + '</div>' +
         '<div><div class="rx-h6">CONNECT</div><div class="rx-so">' +
         '<a style="--k:#00f0ff" href="' + S.linkedin + '" target="_blank" rel="noopener" aria-label="LinkedIn">' + svg('li') + '</a>' +

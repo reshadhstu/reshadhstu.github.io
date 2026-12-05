@@ -29,5 +29,3 @@
 .rx-cp b{color:#ffd84d;font-weight:600}
 @media(max-width:700px){.rx-fw{grid-template-columns:auto 1fr;padding:16px 14px 10px;gap:12px;align-items:center}.rx-ls,.rx-h6,.rx-tg{display:none}.rx-flg{font-size:20px}.rx-so{justify-content:flex-end;gap:8px}.rx-so a{width:36px;height:36px}.rx-cp{flex-direction:column;align-items:center;text-align:center;gap:4px;font-size:11px;padding-top:8px}}
 
-.rx-flg2 img{width:44px;height:46px}.rx-flg2 span{font-size:28px}
-@media(max-width:700px){.rx-flg2 img{width:32px;height:34px}.rx-flg2 span{font-size:21px}}
