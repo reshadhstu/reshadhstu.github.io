@@ -1,0 +1,26 @@
+/* Shared header + footer (used by every page). Page-specific styles live inside each page. */
+.rx-nav{position:sticky;top:0;z-index:50;background:rgba(0,0,0,.8);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(139,92,255,.25);font-family:Inter,system-ui,sans-serif}
+.rx-in{max-width:980px;margin:0 auto;padding:14px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.rx-lg{font-family:Orbitron,system-ui,sans-serif;font-weight:900;font-size:20px;letter-spacing:.06em;background:linear-gradient(90deg,#00f0ff,#8b5cff,#ff2bd6);-webkit-background-clip:text;background-clip:text;color:transparent;text-decoration:none}
+.rx-ln{display:flex;gap:6px}
+.rx-ln a{font:600 13px Inter,system-ui,sans-serif;color:#c8d6e5;text-decoration:none;padding:8px 12px;border-radius:10px;transition:.2s}
+.rx-ln a:hover,.rx-ln a.on{color:#00f0ff;background:rgba(0,240,255,.08);text-shadow:0 0 10px #00f0ff}
+@media(max-width:700px){.rx-in{padding:12px 14px}.rx-lg{font-size:16px}.rx-ln{gap:2px}.rx-ln a{padding:6px 7px;font-size:12px}}
+.rx-ft{position:relative;background:#000;color:#e9f4ff;font-family:Inter,system-ui,sans-serif}
+.rx-ft a{color:inherit;text-decoration:none}
+.rx-fl{height:2px;background:linear-gradient(90deg,transparent,#00f0ff,#8b5cff,#ff2bd6,transparent);background-size:200% 100%;animation:rxfl 6s linear infinite;box-shadow:0 0 14px #8b5cff}
+@keyframes rxfl{to{background-position:-200% 0}}
+.rx-fw{max-width:980px;margin:0 auto;padding:22px 28px 14px;display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:16px 28px;align-items:start}
+.rx-flg{font-family:Orbitron,system-ui,sans-serif;font-weight:900;font-size:24px;background:linear-gradient(90deg,#00f0ff,#8b5cff,#ff2bd6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rx-tg{font-size:13px;color:#93a4b8;margin-top:8px;line-height:1.5}
+.rx-h6{font-family:Orbitron,system-ui,sans-serif;font-size:11px;letter-spacing:.3em;color:#00f0ff;text-shadow:0 0 8px #00f0ff;margin-bottom:12px}
+.rx-ls a{display:block;font-size:14px;color:#c8d6e5;margin-bottom:4px;transition:.2s}
+.rx-ls a:hover{color:#ff2bd6;text-shadow:0 0 10px #ff2bd6}
+.rx-so{display:flex;gap:10px;flex-wrap:wrap}
+.rx-so a{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03);transition:.25s}
+.rx-so a:hover{border-color:var(--k);box-shadow:0 0 18px -2px var(--k);transform:translateY(-3px)}
+.rx-so svg{width:18px;height:18px;fill:#e9f4ff}
+.rx-so a:hover svg{fill:var(--k)}
+.rx-cp{grid-column:1/-1;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:#56647a;border-top:1px solid rgba(255,255,255,.06);padding-top:10px}
+.rx-cp b{color:#ffd84d;font-weight:600}
+@media(max-width:700px){.rx-fw{grid-template-columns:auto 1fr;padding:16px 14px 10px;gap:12px;align-items:center}.rx-ls,.rx-h6,.rx-tg{display:none}.rx-flg{font-size:20px}.rx-so{justify-content:flex-end;gap:8px}.rx-so a{width:36px;height:36px}.rx-cp{flex-direction:column;align-items:center;text-align:center;gap:4px;font-size:11px;padding-top:8px}}
