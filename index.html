@@ -190,6 +190,7 @@ section{position:relative;z-index:1;padding:44px 28px;max-width:980px;margin:0 a
 .stores a{display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:11px;border:1px solid var(--k);color:var(--k);font-size:12px;font-weight:700;text-decoration:none;transition:.25s;background:color-mix(in srgb,var(--k) 6%,transparent)}
 .stores a:hover{background:var(--k);color:#000;box-shadow:0 0 20px -4px var(--k)}
 </style><title>Reshad Bin Kibria — Technical Director & Lead Unity Developer</title>
+<meta name="google-site-verification" content="reOfSzGUAb-YTvlZqsH-NXwaLOPAkihmqLAgR__t5g0">
 <meta name="description" content="Reshad Bin Kibria is a Technical Director and Lead Unity Developer with 12+ years shipping mobile games, AR/VR, WebGL and AI projects — tech lead of Tic Tac Toe Glow (100M+ downloads).">
 <meta name="theme-color" content="#000000">
 <link rel="canonical" href="https://reshadhstu.github.io/">
@@ -261,11 +262,11 @@ section{position:relative;z-index:1;padding:44px 28px;max-width:980px;margin:0 a
   <h2 class="h rv">Can you beat my AI?</h2>
   <div class="play glass rv">
     <div>
-      <p>A tiny, glowing tribute to <strong>Tic Tac Toe Glow</strong> — the game I direct for 100M+ players. You're <b style="color:var(--c)">X</b>. My AI is <b style="color:var(--m)">O</b>. It's sharp, but not perfect. Go on.</p>
+      <p>A tiny, glowing tribute to <strong>Tic Tac Toe Glow</strong> — the game I direct for 100M+ players. You're <b style="color:var(--m)">O</b>. My AI is <b style="color:var(--c)">X</b>. It's sharp, but not perfect. Go on.</p>
       <div class="score">
-        <div class="sc" style="--k:var(--c)"><b id="sx">0</b><small>You</small></div>
+        <div class="sc" style="--k:var(--m)"><b id="sx">0</b><small>You</small></div>
         <div class="sc" style="--k:var(--y)"><b id="sd">0</b><small>Draw</small></div>
-        <div class="sc" style="--k:var(--m)"><b id="so">0</b><small>AI</small></div>
+        <div class="sc" style="--k:var(--c)"><b id="so">0</b><small>AI</small></div>
       </div>
       <div id="msg">Your move, player one.</div>
       <div class="ctas"><span class="btn s" id="reset">↻ New Round</span><a class="btn p" href="https://play.google.com/store/apps/details?id=com.arcsys.tictactoe" target="_blank" rel="noopener">Play the real one</a></div>
@@ -410,7 +411,7 @@ var bd=document.getElementById('board'),B,over,S={x:0,o:0,d:0},L=[[0,1,2],[3,4,5
 function win(b){for(var k=0;k<8;k++){var l=L[k];if(b[l[0]]&&b[l[0]]==b[l[1]]&&b[l[0]]==b[l[2]])return l}return null}
 function mm(b,pl){var w=win(b);if(w)return b[w[0]]=='o'?10:-10;if(b.every(Boolean))return 0;var best=pl=='o'?-99:99;for(var i=0;i<9;i++)if(!b[i]){b[i]=pl;var s=mm(b,pl=='o'?'x':'o');b[i]='';best=pl=='o'?Math.max(best,s):Math.min(best,s)}return best}
 function ai(){var free=[];for(var i=0;i<9;i++)if(!B[i])free.push(i);if(Math.random()<.22)return free[Math.floor(Math.random()*free.length)];var bi=free[0],bs=-99;free.forEach(function(i){B[i]='o';var s=mm(B,'x');B[i]='';if(s>bs){bs=s;bi=i}});return bi}
-function draw(){bd.innerHTML='';var w=win(B);B.forEach(function(v,i){var c=document.createElement('div');c.className='cell'+(v?' '+v:'')+(w&&w.indexOf(i)>-1?' win':'');if(v)c.innerHTML='<span>'+v.toUpperCase()+'</span>';c.onclick=function(){mv(i)};bd.appendChild(c)})}
+function draw(){bd.innerHTML='';var w=win(B);B.forEach(function(v,i){v=v=='x'?'o':v=='o'?'x':'';var c=document.createElement('div');c.className='cell'+(v?' '+v:'')+(w&&w.indexOf(i)>-1?' win':'');if(v)c.innerHTML='<span>'+v.toUpperCase()+'</span>';c.onclick=function(){mv(i)};bd.appendChild(c)})}
 function end(){var w=win(B);if(w){over=true;var p=B[w[0]];S[p]++;msg.textContent=p=='x'?'🏆 You win! Hire this player.':'🤖 AI wins. Rematch?';}else if(B.every(Boolean)){over=true;S.d++;msg.textContent='🤝 Draw. Respect.'}document.getElementById('sx').textContent=S.x;document.getElementById('so').textContent=S.o;document.getElementById('sd').textContent=S.d;return over}
 function mv(i){if(over||B[i])return;B[i]='x';draw();if(end())return;msg.textContent='AI is thinking…';setTimeout(function(){B[ai()]='o';draw();if(!end())msg.textContent='Your move.'},380)}
 function reset(){B=['','','','','','','','',''];over=false;msg.textContent='Your move, player one.';draw()}
