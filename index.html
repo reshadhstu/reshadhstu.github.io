@@ -85,7 +85,7 @@ section{position:relative;z-index:1;padding:44px 28px;max-width:980px;margin:0 a
 .gc .glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(420px circle at var(--gx,50%) var(--gy,50%),color-mix(in srgb,var(--k) 22%,transparent),transparent 45%);opacity:0;transition:.3s}
 .gc:hover .glow{opacity:1}
 .gt{display:flex;align-items:center;gap:16px;margin-bottom:14px}
-.ic{width:60px;height:60px;border-radius:16px;display:grid;place-items:center;font-size:30px;background:color-mix(in srgb,var(--k) 14%,transparent);border:1px solid var(--k);box-shadow:0 0 22px -4px var(--k);flex:none}
+.ic{width:60px;height:60px;border-radius:16px;display:grid;place-items:center;font-size:30px;overflow:hidden;background:color-mix(in srgb,var(--k) 14%,transparent);border:1px solid var(--k);box-shadow:0 0 22px -4px var(--k);flex:none}
 .gc h3{font-family:Orbitron,'Segoe UI',system-ui,sans-serif;font-size:18px}
 .dl{font-family:Orbitron,'Segoe UI',system-ui,sans-serif;font-weight:900;font-size:26px;color:var(--k);text-shadow:0 0 14px var(--k)}
 .dl small{font-family:Inter;font-size:13px;font-weight:600;color:var(--mu);text-shadow:none;margin-left:6px}
@@ -183,6 +183,10 @@ section{position:relative;z-index:1;padding:44px 28px;max-width:980px;margin:0 a
  .play p{font-size:14px}.job p{font-size:13px}.gc p{font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+.ic img{width:100%;height:100%;object-fit:cover;display:block}
+.stores{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.stores a{display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:11px;border:1px solid var(--k);color:var(--k);font-size:12px;font-weight:700;text-decoration:none;transition:.25s;background:color-mix(in srgb,var(--k) 6%,transparent)}
+.stores a:hover{background:var(--k);color:#000;box-shadow:0 0 20px -4px var(--k)}
 </style><title>Reshad Bin Kibria — Technical Director & Lead Unity Developer</title>
 <meta name="description" content="Reshad Bin Kibria — Technical Director & Lead Unity Developer. 12+ years shipping Unity games, AR/VR and AI projects; Tic Tac Toe Glow (100M+ downloads).">
 <meta name="theme-color" content="#000000">
@@ -260,12 +264,13 @@ section{position:relative;z-index:1;padding:44px 28px;max-width:980px;margin:0 a
   <div class="kicker rv">// Shipped titles</div>
   <h2 class="h rv">Games millions play</h2>
   <div class="games">
-    <a class="gc big glass tilt rv" style="--k:var(--c)" href="https://play.google.com/store/apps/details?id=com.arcsys.tictactoe" target="_blank" rel="noopener">
+    <div class="gc big glass tilt rv" style="--k:var(--c)">
       <div class="glow"></div>
       <div>
-        <div class="gt"><div class="ic">❌</div><div><h3>Tic Tac Toe Glow</h3><div class="dl">100M+<small>downloads · 4.2★ · 890K reviews</small></div></div></div>
+        <div class="gt"><div class="ic"><img src="images/icon-tttg.webp" alt="" width="60" height="60" loading="lazy"></div><div><h3>Tic Tac Toe Glow</h3><div class="dl">100M+<small>downloads · 4.2★ · 890K reviews</small></div></div></div>
         <p>Flagship title on Google Play, App Store, Honor &amp; Xiaomi. As Technical Director I own the tech roadmap end to end.</p>
         <div class="tags"><span class="tg">Unity</span><span class="tg">Architecture</span><span class="tg">Optimization</span><span class="tg">AppLovin MAX</span></div>
+        <div class="stores"><a href="https://play.google.com/store/apps/details?id=com.arcsys.tictactoe" target="_blank" rel="noopener">▶ Google Play</a><a href="https://apps.apple.com/us/app/tic-tac-toe-glow-puzzle-game/id1560341418" target="_blank" rel="noopener">▶ App Store</a></div>
       </div>
       <div class="feat">
         <div class="fi"><b>ARCHITECTURE</b>Scalable structure for a large, long-running Unity codebase</div>
@@ -273,21 +278,21 @@ section{position:relative;z-index:1;padding:44px 28px;max-width:980px;margin:0 a
         <div class="fi"><b>MONETIZATION</b>Shift to rewarded video for a better player experience</div>
         <div class="fi"><b>DATA</b>Revenue &amp; analytics pipeline powering growth dashboards</div>
       </div>
-    </a>
+    </div>
     <div class="gc glass tilt rv" style="--k:var(--m)"><div class="glow"></div>
-      <div class="gt"><div class="ic">🔍</div><div><h3>Spot It</h3><div class="dl">10M+<small>4.3★</small></div></div></div>
+      <div class="gt"><div class="ic"><img src="images/icon-spot-it.webp" alt="" width="60" height="60" loading="lazy"></div><div><h3>Spot It</h3><div class="dl">10M+<small>4.3★</small></div></div></div>
       <p>Find-the-difference puzzler. Built the level system, hints, animations and monetization flows.</p>
-      <div class="tags"><span class="tg">Puzzle</span><span class="tg">Unity</span><span class="tg">LiveOps</span></div></div>
+      <div class="tags"><span class="tg">Puzzle</span><span class="tg">Unity</span><span class="tg">LiveOps</span></div><div class="stores"><a href="https://play.google.com/store/apps/details?id=ru.iprado.spot" target="_blank" rel="noopener">▶ Google Play</a></div></div>
     <div class="gc glass tilt rv" style="--k:var(--y)"><div class="glow"></div>
-      <div class="gt"><div class="ic">🎓</div><div><h3>myClassmate</h3><div class="dl">1M+<small>ITC Classmate</small></div></div></div>
+      <div class="gt"><div class="ic"><img src="images/icon-myclassmate.webp" alt="" width="60" height="60" loading="lazy"></div><div><h3>myClassmate</h3><div class="dl">1M+<small>ITC Classmate</small></div></div></div>
       <p>48 skill games for kids with avatars and leaderboards. Led a 5–8 person Unity team, shipped on time.</p>
-      <div class="tags"><span class="tg">EdTech</span><span class="tg">Team Lead</span><span class="tg">Gamification</span></div></div>
+      <div class="tags"><span class="tg">EdTech</span><span class="tg">Team Lead</span><span class="tg">Gamification</span></div><div class="stores"><a href="https://play.google.com/store/apps/details?id=com.XYZ.ITCClassMate" target="_blank" rel="noopener">▶ Google Play</a></div></div>
     <div class="gc glass tilt rv" style="--k:var(--g)"><div class="glow"></div>
-      <div class="gt"><div class="ic">🏒</div><div><h3>Air Hockey Glow</h3><div class="dl">500K+<small>4.6★</small></div></div></div>
+      <div class="gt"><div class="ic"><img src="images/icon-air-hockey.webp" alt="" width="60" height="60" loading="lazy"></div><div><h3>Air Hockey Glow</h3><div class="dl">500K+<small>4.6★</small></div></div></div>
       <p>Neon 2-player air hockey. Physics tuning, gameplay feel and device performance.</p>
-      <div class="tags"><span class="tg">Physics</span><span class="tg">Local MP</span><span class="tg">Optimization</span></div></div>
+      <div class="tags"><span class="tg">Physics</span><span class="tg">Local MP</span><span class="tg">Optimization</span></div><div class="stores"><a href="https://play.google.com/store/apps/details?id=com.air.hockey.glow.hd" target="_blank" rel="noopener">▶ Google Play</a></div></div>
     <div class="gc glass tilt rv" style="--k:var(--o)"><div class="glow"></div>
-      <div class="gt"><div class="ic">🤖</div><div><h3>bKash AI Photo Booth</h3><div class="dl">AI<small>Unity + Python</small></div></div></div>
+      <div class="gt"><div class="ic"><img src="images/icon-bkash.webp" alt="" width="60" height="60" loading="lazy"></div><div><h3>bKash AI Photo Booth</h3><div class="dl">AI<small>Unity + Python</small></div></div></div>
       <p>Real-time face swap with your favourite hero, served via FastAPI and an Inswapper model, with QR download.</p>
       <div class="tags"><span class="tg">Deep Learning</span><span class="tg">FastAPI</span><span class="tg">Kiosk</span></div></div>
   </div>
