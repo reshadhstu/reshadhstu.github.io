@@ -7,15 +7,16 @@
      tg  tech / tags      s   short description
      yt  YouTube video id (optional, e.g. "X6nbW-xnw-0" from youtube.com/watch?v=X6nbW-xnw-0)
      img image path (optional, put the file in /images), e.g. "images/my-game.webp"
+     ios  App Store link (optional) — shows an "App Store" button
      play Google Play app id (optional) — shows a "Get it on Google Play" button
      gl  emoji shown when there is no image or video
    ===================================================================== */
 window.CATS = [["all", "All Projects", "🕹️", "#ffffff"], ["live", "Live Hits", "🔥", "#00f0ff"], ["casual", "Brand Games", "🎲", "#ff2bd6"], ["hyper", "Hyper-Casual", "⚡", "#ffd84d"], ["xr", "AR / VR", "🥽", "#8b5cff"], ["apps", "Apps & AI", "📱", "#39ff88"], ["interactive", "Interactive", "🌐", "#ff7a2b"], ["embedded", "Hardware & Sims", "🤖", "#00ffa3"]];
 
 window.PROJECTS = [
-  {c: "live", t: "Tic Tac Toe Glow", cl: "Gravitysoft OÜ", e: "Unity", p: "Android · iOS", tg: "Architecture, Optimization, AppLovin MAX", s: "Flagship neon Tic Tac Toe — 100M+ downloads, 4.2★. Tech direction, optimization and monetization.", img: "images/tttg.webp", gl: "❌⭕", play: "com.arcsys.tictactoe"},
-  {c: "live", t: "Spot It: Find the Difference", cl: "Gravitysoft OÜ", e: "Unity", p: "Android", tg: "Level system, Hints, Monetization", s: "Find-the-difference puzzler with 10M+ downloads and a 4.3★ rating.", img: "images/spot-it.webp", gl: "🔍"},
-  {c: "live", t: "Air Hockey Glow HD", cl: "Gravitysoft OÜ", e: "Unity", p: "Android", tg: "Physics, Local MP, Optimization", s: "Neon 2-player air hockey — 500K+ downloads, 4.6★.", img: "images/air-hockey.webp", gl: "🏒"},
+  {c: "live", t: "Tic Tac Toe Glow", cl: "Gravitysoft OÜ", e: "Unity", p: "Android · iOS", tg: "Architecture, Optimization, AppLovin MAX", s: "Flagship neon Tic Tac Toe — 100M+ downloads, 4.2★. Tech direction, optimization and monetization.", img: "images/tttg.webp", gl: "❌⭕", play: "com.arcsys.tictactoe", ios: "https://apps.apple.com/us/app/tic-tac-toe-glow-puzzle-game/id1560341418"},
+  {c: "live", t: "Spot It: Find the Difference", cl: "Gravitysoft OÜ", e: "Unity", p: "Android", tg: "Level system, Hints, Monetization", s: "Find-the-difference puzzler with 10M+ downloads and a 4.3★ rating.", img: "images/spot-it.webp", gl: "🔍", play: "ru.iprado.spot"},
+  {c: "live", t: "Air Hockey Glow HD", cl: "Gravitysoft OÜ", e: "Unity", p: "Android", tg: "Physics, Local MP, Optimization", s: "Neon 2-player air hockey — 500K+ downloads, 4.6★.", img: "images/air-hockey.webp", gl: "🏒", play: "com.air.hockey.glow.hd"},
   {c: "live", t: "myClassmate – Play & Learn", cl: "ITC Classmate", e: "Unity", p: "Android", tg: "Gamification, Leaderboards", s: "48 skill games for kids. Led a 5–8 person team; 1M+ downloads.", gl: "🎓", img: "images/myclassmate.webp", play: "com.XYZ.ITCClassMate"},
   {c: "casual", t: "Escape Racing", cl: "Alienide Interactive", e: "Unity", p: "Android", tg: "Endless racing", s: "Endless highway chase — dodge police and air strikes, upgrade and unlock cars.", yt: "rPM4sqmbLSY", gl: "🏎️", img: "images/escape-racing.webp"},
   {c: "casual", t: "Paper Plane", cl: "Alienide Interactive", e: "Cocos Creator", p: "FB Messenger", tg: "Messenger SDK, Heroku", s: "Tap-and-hold endless flyer with global and friends leaderboards.", yt: "bs8dbtU9qsc", gl: "✈️"},
