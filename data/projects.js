@@ -16,7 +16,7 @@ window.PROJECTS = [
   {c: "live", t: "Spot It: Find the Difference", cl: "Gravitysoft OÜ", e: "Unity", p: "Android", tg: "Level system, Hints, Monetization", s: "Find-the-difference puzzler with 10M+ downloads and a 4.3★ rating.", img: "images/spot-it.webp", gl: "🔍"},
   {c: "live", t: "Air Hockey Glow HD", cl: "Gravitysoft OÜ", e: "Unity", p: "Android", tg: "Physics, Local MP, Optimization", s: "Neon 2-player air hockey — 500K+ downloads, 4.6★.", img: "images/air-hockey.webp", gl: "🏒"},
   {c: "live", t: "myClassmate – Play & Learn", cl: "ITC Classmate", e: "Unity", p: "Android", tg: "Gamification, Leaderboards", s: "48 skill games for kids. Led a 5–8 person team; 1M+ downloads.", gl: "🎓"},
-  {c: "casual", t: "Escape Racing", cl: "Alienide Interactive", e: "Unity", p: "Android", tg: "Endless racing", s: "Endless highway chase — dodge police and air strikes, upgrade and unlock cars.", gl: "🏎️"},
+  {c: "casual", t: "Escape Racing", cl: "Alienide Interactive", e: "Unity", p: "Android", tg: "Endless racing", s: "Endless highway chase — dodge police and air strikes, upgrade and unlock cars.", gl: "🏎️", img: "images/escape-racing.webp"},
   {c: "casual", t: "Paper Plane", cl: "Alienide Interactive", e: "Cocos Creator", p: "FB Messenger", tg: "Messenger SDK, Heroku", s: "Tap-and-hold endless flyer with global and friends leaderboards.", gl: "✈️"},
   {c: "casual", t: "Tour De Rainbow", cl: "SPA · Akij Foods", e: "Unity", p: "Android", tg: "Puzzle", s: "30-second picture-matching puzzle for a beverage brand."},
   {c: "casual", t: "Catch the Pitha Thief", cl: "Mojo · Akij Foods", e: "Unity", p: "PC", tg: "Cycling machine, Arduino", s: "Pedal a real bike through Dhaka traffic to chase a cake thief.", yt: "gK0itFS5CT4", gl: "🚲"},
