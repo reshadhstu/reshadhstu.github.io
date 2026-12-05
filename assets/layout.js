@@ -25,12 +25,12 @@ window.SITE = {
   var menu = function (cls) { return S.menu.map(function (m) { return '<a href="' + m[0] + '"' + (cls && m[0] === page ? ' class="on"' : '') + '>' + m[1] + '</a>'; }).join(''); };
   window.RX = {
     nav: function () {
-      document.currentScript.insertAdjacentHTML('afterend', '<header class="rx-nav"><div class="rx-in"><a class="rx-lg" href="index.html">RESHAD</a><nav class="rx-ln">' + menu(1) + '</nav></div></header>');
+      document.currentScript.insertAdjacentHTML('afterend', '<header class="rx-nav"><div class="rx-in"><a class="rx-lg" href="index.html" aria-label="Portfolio home"><img src="assets/logo.svg" alt="" width="38" height="40"><span>PORTFOLIO</span></a><nav class="rx-ln">' + menu(1) + '</nav></div></header>');
     },
     footer: function () {
       document.currentScript.insertAdjacentHTML('afterend',
         '<footer class="rx-ft"><div class="rx-fl"></div><div class="rx-fw">' +
-        '<div><div class="rx-flg">RESHAD</div><p class="rx-tg">' + S.tagline + '</p></div>' +
+        '<div><a class="rx-lg rx-flg2" href="index.html" aria-label="Portfolio home"><img src="assets/logo.svg" alt="" width="38" height="40"><span>PORTFOLIO</span></a><p class="rx-tg">' + S.tagline + '</p></div>' +
         '<div class="rx-ls"><div class="rx-h6">NAVIGATE</div>' + menu(0) + '</div>' +
         '<div><div class="rx-h6">CONNECT</div><div class="rx-so">' +
         '<a style="--k:#00f0ff" href="' + S.linkedin + '" target="_blank" rel="noopener" aria-label="LinkedIn">' + svg('li') + '</a>' +

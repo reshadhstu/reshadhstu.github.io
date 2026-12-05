@@ -1,11 +1,15 @@
+@import url('https://fonts.googleapis.com/css2?family=Pathway+Gothic+One&display=swap');
 /* Shared header + footer (used by every page). Page-specific styles live inside each page. */
 .rx-nav{position:sticky;top:0;z-index:50;background:rgba(0,0,0,.8);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(139,92,255,.25);font-family:Inter,system-ui,sans-serif}
 .rx-in{max-width:980px;margin:0 auto;padding:14px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.rx-lg{font-family:Orbitron,system-ui,sans-serif;font-weight:900;font-size:20px;letter-spacing:.06em;background:linear-gradient(90deg,#00f0ff,#8b5cff,#ff2bd6);-webkit-background-clip:text;background-clip:text;color:transparent;text-decoration:none}
+.rx-lg{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff}
+.rx-lg img{width:38px;height:40px;filter:drop-shadow(0 0 8px rgba(0,240,255,.35));transition:.3s}
+.rx-lg span{font-family:"Pathway Gothic One",Oswald,"Arial Narrow",sans-serif;font-size:25px;letter-spacing:.05em;line-height:1;color:#fff;transition:.3s}
+.rx-lg:hover img{filter:drop-shadow(0 0 12px #00f0ff)}.rx-lg:hover span{color:#00f0ff;text-shadow:0 0 12px #00f0ff}
 .rx-ln{display:flex;gap:6px}
 .rx-ln a{font:600 13px Inter,system-ui,sans-serif;color:#c8d6e5;text-decoration:none;padding:8px 12px;border-radius:10px;transition:.2s}
 .rx-ln a:hover,.rx-ln a.on{color:#00f0ff;background:rgba(0,240,255,.08);text-shadow:0 0 10px #00f0ff}
-@media(max-width:700px){.rx-in{padding:12px 14px}.rx-lg{font-size:16px}.rx-ln{gap:2px}.rx-ln a{padding:6px 7px;font-size:12px}}
+@media(max-width:700px){.rx-in{padding:12px 14px}.rx-lg img{width:30px;height:32px}.rx-lg span{font-size:20px}.rx-ln{gap:2px}.rx-ln a{padding:6px 7px;font-size:12px}}
 .rx-ft{position:relative;background:#000;color:#e9f4ff;font-family:Inter,system-ui,sans-serif}
 .rx-ft a{color:inherit;text-decoration:none}
 .rx-fl{height:2px;background:linear-gradient(90deg,transparent,#00f0ff,#8b5cff,#ff2bd6,transparent);background-size:200% 100%;animation:rxfl 6s linear infinite;box-shadow:0 0 14px #8b5cff}
@@ -24,3 +28,6 @@
 .rx-cp{grid-column:1/-1;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:#56647a;border-top:1px solid rgba(255,255,255,.06);padding-top:10px}
 .rx-cp b{color:#ffd84d;font-weight:600}
 @media(max-width:700px){.rx-fw{grid-template-columns:auto 1fr;padding:16px 14px 10px;gap:12px;align-items:center}.rx-ls,.rx-h6,.rx-tg{display:none}.rx-flg{font-size:20px}.rx-so{justify-content:flex-end;gap:8px}.rx-so a{width:36px;height:36px}.rx-cp{flex-direction:column;align-items:center;text-align:center;gap:4px;font-size:11px;padding-top:8px}}
+
+.rx-flg2 img{width:44px;height:46px}.rx-flg2 span{font-size:28px}
+@media(max-width:700px){.rx-flg2 img{width:32px;height:34px}.rx-flg2 span{font-size:21px}}
