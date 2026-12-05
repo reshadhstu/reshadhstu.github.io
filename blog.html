@@ -18,19 +18,15 @@ h1{font-family:var(--F);font-weight:900;font-size:50px;line-height:1.05;backgrou
 .tags span{font-size:12px;font-weight:600;padding:6px 12px;border-radius:99px;border:1px solid color-mix(in srgb,var(--k) 55%,transparent);color:var(--k);background:color-mix(in srgb,var(--k) 7%,transparent)}
 .line{position:absolute;left:28px;right:28px;bottom:0;height:1px;background:linear-gradient(90deg,var(--c),var(--v),var(--m),transparent);box-shadow:0 0 10px var(--v)}
 @media(max-width:700px){.w{padding:30px 14px 20px}h1{font-size:32px}.term{font-size:12px}.line{left:14px;right:14px}}
-</style><title>Blog — Reshad</title>
-<style>
-.rx-nav{position:sticky;top:0;z-index:50;background:rgba(0,0,0,.78);backdrop-filter:blur(12px);border-bottom:1px solid rgba(139,92,255,.25)}
-.rx-in{max-width:980px;margin:0 auto;padding:14px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.rx-lg{font-family:Orbitron,system-ui,sans-serif;font-weight:900;font-size:20px;letter-spacing:.06em;background:linear-gradient(90deg,#00f0ff,#8b5cff,#ff2bd6);-webkit-background-clip:text;background-clip:text;color:transparent;text-decoration:none}
-.rx-ln{display:flex;gap:6px}
-.rx-ln a{font:600 13px Inter,system-ui,sans-serif;color:#c8d6e5;text-decoration:none;padding:8px 12px;border-radius:10px;transition:.2s}
-.rx-ln a:hover,.rx-ln a.on{color:#00f0ff;background:rgba(0,240,255,.08);text-shadow:0 0 10px #00f0ff}
-@media(max-width:700px){.rx-in{padding:12px 14px}.rx-lg{font-size:16px}.rx-ln{gap:2px}.rx-ln a{padding:6px 7px;font-size:12px}}
-.rx-ft{display:block;width:100%;border:0;height:210px}
-@media(max-width:700px){.rx-ft{height:130px}}
-</style></head><body>
-<header class="rx-nav"><div class="rx-in"><a class="rx-lg" href="index.html">RESHAD</a><nav class="rx-ln"><a href="index.html">Home</a><a href="works.html">Works</a><a href="blog.html" class="on">Blog</a><a href="contact.html">Contact</a></nav></div></header>
+</style><title>Blog — Reshad Bin Kibria</title>
+<meta name="description" content="Reshad Bin Kibria — Technical Director & Lead Unity Developer. 12+ years shipping Unity games, AR/VR and AI projects; Tic Tac Toe Glow (100M+ downloads).">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+</head><body>
+<script src="assets/layout.js"></script><script>RX.nav()</script>
+
 <canvas id="bg"></canvas>
 <div class="w">
   <div class="k">// Dev log</div>
@@ -46,5 +42,20 @@ var cv=document.getElementById('bg'),cx=cv.getContext('2d'),P=[],W,H,cols=['#00f
 function rs(){W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight;P=[];for(var k=0;k<30;k++)P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,r:Math.random()*1.6+.8,c:cols[k%5]})}
 function fr(){cx.clearRect(0,0,W,H);P.forEach(function(p){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fillStyle=p.c;cx.shadowBlur=10;cx.shadowColor=p.c;cx.fill()});if(!R)requestAnimationFrame(fr)}
 rs();fr();addEventListener('resize',rs)})();
-</script><section style="max-width:980px;margin:0 auto;padding:30px 28px 60px;display:grid;gap:18px"><a href="post-streamlining-unity-development-with-git.html" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:0;border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.1);background:#08070f;text-decoration:none;color:#e9f4ff;transition:.3s" onmouseover="this.style.borderColor='#00f0ff';this.style.boxShadow='0 0 30px -8px #00f0ff'" onmouseout="this.style.borderColor='rgba(255,255,255,.1)';this.style.boxShadow='none'" class="pc"><img src="https://static.wixstatic.com/media/fff274_82eaf1c39d8f49a2843515318be403a8~mv2.png" alt="" style="width:100%;height:100%;min-height:180px;object-fit:contain;background:#fff"><div style="padding:22px"><div style="color:#93a4b8;font-size:12px">2023-01-01 · 3 min read</div><h2 style="font-family:Orbitron,system-ui,sans-serif;font-size:19px;line-height:1.35;margin:8px 0">Streamlining Unity Development with Git: A Guide to Version Control</h2><p style="color:#c8d6e5;font-size:14px">A Guide to Version Control with Unity</p><span style="display:inline-block;margin-top:14px;color:#ff2bd6;font-weight:700;font-size:14px">Read post →</span></div></a><style>@media(max-width:700px){.pc{grid-template-columns:1fr!important}}</style></section><iframe class="rx-ft" src="footer.html" title="Footer" scrolling="no"></iframe>
+</script><section class="pl-wrap" id="posts"></section>
+<style>
+.pl-wrap{max-width:980px;margin:0 auto;padding:30px 28px 60px;display:grid;gap:18px;font-family:Inter,system-ui,sans-serif}
+.pc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.1);background:#08070f;text-decoration:none;color:#e9f4ff;transition:.3s}
+.pc:hover{border-color:#00f0ff;box-shadow:0 0 30px -8px #00f0ff;transform:translateY(-3px)}
+.pc img{width:100%;height:100%;min-height:180px;object-fit:contain;background:#fff}
+.pc div{padding:22px}.pc small{color:#93a4b8;font-size:12px}
+.pc h2{font-family:Orbitron,system-ui,sans-serif;font-size:19px;line-height:1.35;margin:8px 0}
+.pc p{color:#c8d6e5;font-size:14px}.pc span{display:inline-block;margin-top:14px;color:#ff2bd6;font-weight:700;font-size:14px}
+@media(max-width:700px){.pl-wrap{padding:24px 14px 50px}.pc{grid-template-columns:1fr}}
+</style>
+<script src="data/posts.js"></script>
+<script>
+(function(){var e=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+document.getElementById('posts').innerHTML=POSTS.map(function(p){return '<a class="pc" href="post.html?p='+encodeURIComponent(p.slug)+'"><img src="'+e(p.cover)+'" alt="" loading="lazy"><div><small>'+e(p.date)+' · '+e(p.read)+'</small><h2>'+e(p.title)+'</h2><p>'+e(p.subtitle)+'</p><span>Read post →</span></div></a>'}).join('');})();
+</script><script>RX.footer()</script>
 </body></html>

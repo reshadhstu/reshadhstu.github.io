@@ -4,20 +4,41 @@ Neon, game-tech portfolio of **Reshad Bin Kibria** — Technical Director & Lead
 
 **Live:** https://reshadhstu.github.io
 
-Plain static HTML/CSS/JS — no build step, no framework. GitHub Pages serves the `main` branch directly.
+Plain HTML/CSS/JS. No build step, no framework, no Wix. GitHub Pages serves the `main` branch as-is, so **every commit is live in about a minute**. Everything you edit can be edited right here on github.com (open the file → ✏️ pencil → *Commit changes*).
 
-## Pages
-| File | Page |
+## Folder map
+| Path | What it is |
 |---|---|
-| `index.html` | Home — hero, stats, Tic Tac Toe vs AI, shipped games, career, skills |
-| `works.html` | Game library — 61 projects, categories, search, screenshots, YouTube videos |
-| `blog.html` | Dev log — list of posts |
-| `post-*.html` | Blog posts |
-| `contact.html` | Contact |
-| `footer.html` | Shared footer (loaded in an iframe by every page) |
+| `index.html` | Home page |
+| `works.html` | Game library page (reads `data/projects.js`) |
+| `blog.html` | Blog list (reads `data/posts.js`) |
+| `post.html` | Blog post page — shows `posts/<slug>.md` |
+| `contact.html` | Contact page |
+| `assets/layout.js` | **Header + footer for every page, plus your email/phone/social links** |
+| `assets/site.css` | Header + footer styles |
+| `data/projects.js` | **All projects** |
+| `data/posts.js` | **List of blog posts** |
+| `posts/*.md` | **Blog post text (Markdown)** |
+| `images/` | All images |
 
-## Editing
-- Project list: the `var D=[...]` array inside `works.html` (one object per project: `t` title, `cl` client, `c` category, `yt` YouTube id, `img` thumbnail).
-- Text: edit the HTML of each page directly on GitHub — the site updates about a minute after you commit.
+## Add a new project
+1. Upload a screenshot to `images/` (≈800×400, `.webp` or `.jpg`). *Optional — a YouTube id also gives a thumbnail.*
+2. Open `data/projects.js`, copy any line, paste it at the **top** of `PROJECTS`, edit it:
+   ```js
+   {c: "live", t: "My New Game", cl: "Client name", e: "Unity", p: "Android · iOS", tg: "Architecture, Optimization", s: "One-line description.", yt: "YouTubeId", img: "images/my-new-game.webp", gl: "🎮"},
+   ```
+   Categories: `live` `casual` `hyper` `xr` `apps` `interactive` `embedded`. The counters update automatically.
 
-Note: the profile photo and some thumbnails load from Wix's image CDN.
+## Write a new blog post
+1. Create `posts/my-post-slug.md` and write in Markdown (`## Heading`, lists, ```` ``` ```` code blocks, tables, `![alt](images/pic.webp)`).
+2. Open `data/posts.js` and add at the **top**:
+   ```js
+   { slug: "my-post-slug", title: "Post title", subtitle: "One line", date: "2026-12-05", read: "4 min read", tags: ["Unity"], cover: "images/my-cover.webp" },
+   ```
+
+## Update your info
+- Email, phone, location, LinkedIn/GitHub/YouTube, menu → `assets/layout.js` (top of file).
+- Bio, stats, career, skills, featured games → edit the text in `index.html`.
+
+## Speed
+Static files on GitHub's CDN, local WebP images, lazy-loaded thumbnails, no iframes, no framework — pages load instantly.
