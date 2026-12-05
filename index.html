@@ -67,8 +67,8 @@ section{position:relative;z-index:1;padding:44px 28px;max-width:980px;margin:0 a
 .board{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:10px;width:300px;height:300px;margin:auto}
 .cell{min-width:0;min-height:0;overflow:hidden;line-height:1;border-radius:16px;background:rgba(255,255,255,.03);border:1px solid rgba(139,92,255,.35);cursor:pointer;display:grid;place-items:center;font-family:Orbitron,'Segoe UI',system-ui,sans-serif;font-size:54px;font-weight:900;transition:.2s}
 .cell:hover{background:rgba(139,92,255,.12);box-shadow:0 0 18px rgba(139,92,255,.45) inset}
-.cell.x{color:var(--c);text-shadow:0 0 18px var(--c),0 0 40px var(--c)}
-.cell.o{color:var(--m);text-shadow:0 0 18px var(--m),0 0 40px var(--m)}
+.cell.x{color:#ff3b3b;text-shadow:0 0 18px #ff3b3b,0 0 40px #ff3b3b}
+.cell.o{color:var(--c);text-shadow:0 0 18px var(--c),0 0 40px var(--c)}
 .cell.win{background:rgba(255,216,77,.12);border-color:var(--y);box-shadow:0 0 24px rgba(255,216,77,.6)}
 .cell span{animation:pop .35s cubic-bezier(.2,1.6,.4,1)}
 @keyframes pop{from{transform:scale(0)}}
@@ -262,11 +262,11 @@ section{position:relative;z-index:1;padding:44px 28px;max-width:980px;margin:0 a
   <h2 class="h rv">Can you beat my AI?</h2>
   <div class="play glass rv">
     <div>
-      <p>A tiny, glowing tribute to <strong>Tic Tac Toe Glow</strong> — the game I direct for 100M+ players. You're <b style="color:var(--m)">O</b>. My AI is <b style="color:var(--c)">X</b>. It's sharp, but not perfect. Go on.</p>
+      <p>A tiny, glowing tribute to <strong>Tic Tac Toe Glow</strong> — the game I direct for 100M+ players. You're <b style="color:var(--c)">O</b>. My AI is <b style="color:#ff3b3b">X</b>. It's sharp, but not perfect. Go on.</p>
       <div class="score">
-        <div class="sc" style="--k:var(--m)"><b id="sx">0</b><small>You</small></div>
+        <div class="sc" style="--k:var(--c)"><b id="sx">0</b><small>You</small></div>
         <div class="sc" style="--k:var(--y)"><b id="sd">0</b><small>Draw</small></div>
-        <div class="sc" style="--k:var(--c)"><b id="so">0</b><small>AI</small></div>
+        <div class="sc" style="--k:#ff3b3b"><b id="so">0</b><small>AI</small></div>
       </div>
       <div id="msg">Your move, player one.</div>
       <div class="ctas"><span class="btn s" id="reset">↻ New Round</span><a class="btn p" href="https://play.google.com/store/apps/details?id=com.arcsys.tictactoe" target="_blank" rel="noopener">Play the real one</a></div>
