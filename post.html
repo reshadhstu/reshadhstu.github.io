@@ -18,7 +18,7 @@ h1{font-family:var(--F);font-weight:900;font-size:50px;line-height:1.05;backgrou
 .tags span{font-size:12px;font-weight:600;padding:6px 12px;border-radius:99px;border:1px solid color-mix(in srgb,var(--k) 55%,transparent);color:var(--k);background:color-mix(in srgb,var(--k) 7%,transparent)}
 .line{position:absolute;left:28px;right:28px;bottom:0;height:1px;background:linear-gradient(90deg,var(--c),var(--v),var(--m),transparent);box-shadow:0 0 10px var(--v)}
 @media(max-width:700px){.w{padding:30px 14px 20px}h1{font-size:32px}.term{font-size:12px}.line{left:14px;right:14px}}
-</style><title>Blog — Reshad Bin Kibria</title>
+</style><title>Blog | Reshad Bin Kibria</title>
 <style>
 .pw{max-width:780px;margin:0 auto;padding:34px 20px 60px;font-family:Inter,system-ui,sans-serif;color:#e9f4ff}
 .back{display:inline-flex;gap:8px;padding:10px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.18);color:#e9f4ff;text-decoration:none;font-weight:600;font-size:14px;transition:.25s}
@@ -38,8 +38,20 @@ h1{font-family:var(--F);font-weight:900;font-size:50px;line-height:1.05;backgrou
 .end{margin-top:46px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:20px;border-radius:16px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03)}
 .cta2{padding:11px 18px;border-radius:12px;background:linear-gradient(90deg,#00f0ff,#8b5cff,#ff2bd6);color:#000;font-weight:700;text-decoration:none}
 @media(max-width:700px){.pt{font-size:26px}.cmds div{grid-template-columns:1fr;gap:4px}}
-</style><meta name="description" content="Reshad Bin Kibria — Technical Director & Lead Unity Developer. 12+ years shipping Unity games, AR/VR and AI projects; Tic Tac Toe Glow (100M+ downloads).">
+</style><meta name="description" content="Unity and game development article by Reshad Bin Kibria.">
 <meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://reshadhstu.github.io/post.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Reshad Bin Kibria — Portfolio">
+<meta property="og:title" content="Blog | Reshad Bin Kibria">
+<meta property="og:description" content="Unity and game development article by Reshad Bin Kibria.">
+<meta property="og:url" content="https://reshadhstu.github.io/post.html">
+<meta property="og:image" content="https://reshadhstu.github.io/images/og-card.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Blog | Reshad Bin Kibria">
+<meta name="twitter:description" content="Unity and game development article by Reshad Bin Kibria.">
+<meta name="twitter:image" content="https://reshadhstu.github.io/images/og-card.jpg">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
@@ -72,7 +84,7 @@ function mdToHtml(src){
   var slug=new URLSearchParams(location.search).get('p'),p=POSTS.filter(function(x){return x.slug===slug})[0];
   var T=document.getElementById('pt');
   if(!p){T.textContent='Post not found';return}
-  document.title=p.title+' — Reshad Bin Kibria';T.textContent=p.title;
+  document.title=p.title+' — Reshad Bin Kibria';var md=document.querySelector('meta[name=description]');if(md)md.content=p.subtitle+' — '+p.title;var cl=document.querySelector('link[rel=canonical]');if(cl)cl.href=location.origin+'/post.html?p='+encodeURIComponent(slug);T.textContent=p.title;
   document.getElementById('pm').textContent=p.date+' · '+p.read;
   if(p.cover){var c=document.getElementById('pc');c.src=p.cover;c.hidden=false}
   fetch('posts/'+slug+'.md').then(function(r){return r.text()}).then(function(t){document.getElementById('pb').innerHTML=mdToHtml(t)});

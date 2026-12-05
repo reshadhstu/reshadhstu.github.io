@@ -42,3 +42,8 @@ Plain HTML/CSS/JS. No build step, no framework, no Wix. GitHub Pages serves the 
 
 ## Speed
 Static files on GitHub's CDN, local WebP images, lazy-loaded thumbnails, no iframes, no framework — pages load instantly.
+
+## Google search (SEO)
+- `sitemap.xml` lists every page — **when you add a blog post, add its URL there too** (`https://reshadhstu.github.io/post.html?p=<slug>`).
+- `robots.txt` points Google to the sitemap.
+- Each page has its own title, description and social-preview image (`images/og-card.jpg`); the home page has structured data (Person) linking LinkedIn, GitHub, Stack Overflow and YouTube.
