@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--c:#00f0ff;--m:#ff2bd6;--v:#8b5cff;--y:#ffd84d;--g:#39ff88;--bg:#000;--t:#e9f4ff;--mu:#93a4b8;--F:Orbitron,'Segoe UI',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--t);font-family:Inter,system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:40px 28px}
+#bg{position:absolute;left:0;top:0;width:100%;height:420px;z-index:0;pointer-events:none}
+.hd{position:relative;z-index:1;display:grid;grid-template-columns:1fr auto;gap:30px;align-items:end;margin-bottom:30px}
+.kicker{font-family:var(--F);font-size:12px;letter-spacing:.4em;text-transform:uppercase;color:var(--c);text-shadow:0 0 12px var(--c);margin-bottom:12px}
+h1{font-family:var(--F);font-weight:900;font-size:54px;line-height:1.05;background:linear-gradient(100deg,var(--c),var(--v) 40%,var(--m) 70%,var(--y));background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 6s ease-in-out infinite;filter:drop-shadow(0 0 20px rgba(139,92,255,.5))}
+@keyframes sh{50%{background-position:100%}}
+.sub{color:#c8d6e5;font-size:16px;line-height:1.6;margin-top:14px;max-width:560px}
+.sub b{color:#fff}
+.stats{display:flex;gap:12px}
+.st{text-align:center;padding:14px 16px;border-radius:16px;border:1px solid color-mix(in srgb,var(--k) 50%,transparent);background:color-mix(in srgb,var(--k) 6%,transparent);min-width:92px}
+.st b{display:block;font-family:var(--F);font-size:26px;color:var(--k);text-shadow:0 0 14px var(--k)}
+.st small{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--mu)}
+/* library */
+.lib{position:relative;z-index:1;display:grid;grid-template-columns:220px 1fr;border-radius:24px;overflow:hidden;border:1px solid rgba(255,255,255,.09);background:linear-gradient(160deg,rgba(255,255,255,.045),rgba(255,255,255,.01));box-shadow:0 0 60px -20px rgba(139,92,255,.5)}
+.side{padding:20px 14px;border-right:1px solid rgba(255,255,255,.07);background:rgba(0,0,0,.35);display:flex;flex-direction:column;gap:6px}
+.side h4{font-family:var(--F);font-size:11px;letter-spacing:.25em;color:var(--mu);margin:4px 8px 10px}
+.cat{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;border:1px solid transparent;background:none;cursor:pointer;text-align:left;font-size:14px;font-weight:600;color:#c3d0de;transition:.25s}
+.cat i{font-style:normal;font-size:16px;width:20px;text-align:center}
+.cat span{flex:1}
+.cat em{font-style:normal;font-size:11px;font-family:var(--F);padding:2px 8px;border-radius:99px;background:rgba(255,255,255,.06);color:var(--mu)}
+.cat:hover{background:rgba(255,255,255,.05);color:#fff}
+.cat.on{color:#fff;border-color:color-mix(in srgb,var(--k) 60%,transparent);background:color-mix(in srgb,var(--k) 12%,transparent);box-shadow:0 0 22px -6px var(--k)}
+.cat.on em{background:var(--k);color:#000}
+.rand{margin-top:auto;padding:12px;border-radius:12px;border:1px solid rgba(255,216,77,.45);background:rgba(255,216,77,.06);color:var(--y);font-weight:700;font-size:13px;cursor:pointer;transition:.25s}
+.rand:hover{background:rgba(255,216,77,.16);box-shadow:0 0 22px -4px var(--y)}
+.main{display:flex;flex-direction:column;min-width:0;position:relative}
+.bar{display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid rgba(255,255,255,.07)}
+.srch{flex:1;display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:12px;border:1px solid rgba(0,240,255,.3);background:rgba(0,240,255,.04);transition:.25s}
+.srch:focus-within{border-color:var(--c);box-shadow:0 0 20px -4px var(--c)}
+.srch input{flex:1;background:none;border:0;outline:0;font-size:14px}
+.srch input::placeholder{color:#6f8196}
+.cnt{font-family:var(--F);font-size:12px;color:var(--mu);white-space:nowrap}
+.cnt b{color:var(--c)}
+.grid{flex:1;overflow:hidden;padding:18px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-content:start}
+.grid::-webkit-scrollbar{width:8px}.grid::-webkit-scrollbar-thumb{background:linear-gradient(var(--c),var(--m));border-radius:9px}
+.card{position:relative;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.08);background:#07070d;cursor:pointer;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s,border-color .3s;animation:in .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes in{from{opacity:0;transform:translateY(14px) scale(.97)}}
+.card:hover{transform:translateY(-5px);border-color:var(--k);box-shadow:0 0 30px -6px var(--k)}
+.cv{height:118px;position:relative;overflow:hidden;display:grid;place-items:center;background:radial-gradient(circle at 30% 20%,color-mix(in srgb,var(--k) 45%,transparent),transparent 60%),radial-gradient(circle at 80% 90%,color-mix(in srgb,var(--k2) 40%,transparent),transparent 55%),#0b0a14}
+.cv:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:18px 18px;mask-image:linear-gradient(transparent,#000)}
+.cv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .cv img{transform:scale(1.08)}
+.cv .gl{position:relative;font-size:40px;filter:drop-shadow(0 0 14px var(--k));transition:transform .4s}
+.card:hover .gl{transform:scale(1.15) rotate(-6deg)}
+.cv .ab{position:absolute;left:10px;top:10px;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 8px;border-radius:99px;background:rgba(0,0,0,.65);border:1px solid var(--k);color:var(--k);z-index:1}
+.bd{padding:12px 14px 14px}
+.bd h3{font-size:14px;font-weight:700;line-height:1.3;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bd p{font-size:12px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.pl span{font-size:10px;font-weight:600;padding:3px 8px;border-radius:99px;background:rgba(255,255,255,.06);color:#c3d0de}
+.empty{grid-column:1/-1;text-align:center;padding:80px 20px;color:var(--mu)}
+.empty b{display:block;font-family:var(--F);font-size:22px;color:var(--m);text-shadow:0 0 12px var(--m);margin-bottom:8px}
+.pager{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px 16px;border-top:1px solid rgba(255,255,255,.07)}
+.pg{display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:36px;padding:0 10px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.03);cursor:pointer;font-family:var(--F);font-size:12px;transition:.25s}
+.pg:hover{border-color:var(--c);color:var(--c)}
+.pg.on{background:linear-gradient(90deg,var(--c),var(--v));color:#000;border:0;box-shadow:0 0 16px -4px var(--c)}
+.pg:disabled{opacity:.3;cursor:default}
+.play{position:absolute;inset:0;margin:auto;width:54px;height:54px;border-radius:50%;background:rgba(0,0,0,.55);border:2px solid #fff;display:grid;place-items:center;font-size:20px;z-index:2;box-shadow:0 0 24px var(--k);transition:.25s}
+.dr .cv{cursor:pointer}.dr .cv:hover .play{transform:scale(1.12);background:var(--k);color:#000}
+.dr .cv iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:3}
+.yt{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:11px 16px;border-radius:12px;border:1px solid var(--k);color:var(--k);font-weight:700;font-size:13px;transition:.25s}
+.yt:hover{background:var(--k);color:#000;box-shadow:0 0 22px -4px var(--k)}
+/* drawer */
+.dr{position:absolute;top:0;right:0;bottom:0;width:400px;max-width:100%;background:rgba(6,5,12,.97);border-left:1px solid color-mix(in srgb,var(--k) 50%,transparent);box-shadow:-20px 0 60px -10px color-mix(in srgb,var(--k) 45%,transparent);transform:translateX(105%);transition:transform .45s cubic-bezier(.2,.8,.2,1);z-index:5;display:flex;flex-direction:column;backdrop-filter:blur(10px)}
+.dr.open{transform:none}
+.dr .cv{height:200px;flex:none}
+.dr .cv .gl{font-size:72px}
+.dx{position:absolute;top:12px;right:12px;z-index:2;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.6);cursor:pointer;font-size:16px;transition:.25s}
+.dx:hover{border-color:var(--m);box-shadow:0 0 16px var(--m)}
+.di{padding:22px 24px;overflow-y:auto;flex:1}
+.di .ab2{font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--k);text-shadow:0 0 10px var(--k)}
+.di h2{font-family:var(--F);font-size:22px;line-height:1.25;margin:8px 0 6px}
+.di .cl{font-size:14px;color:#c3d0de;margin-bottom:16px}
+.di .ds{font-size:15px;line-height:1.65;color:#d6e2ee;margin-bottom:18px}
+.spec{display:grid;grid-template-columns:auto 1fr;gap:10px 16px;font-size:13px;padding:16px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07)}
+.spec dt{color:var(--mu);font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding-top:2px}
+.spec dd{color:#fff}
+.nav{display:flex;gap:10px;padding:14px 24px;border-top:1px solid rgba(255,255,255,.07)}
+.nb{flex:1;padding:11px;border-radius:12px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.03);cursor:pointer;font-weight:700;font-size:13px;transition:.25s}
+.nb:hover{border-color:var(--k);color:var(--k);box-shadow:0 0 18px -4px var(--k)}
+/* cta */
+.cta{position:relative;z-index:1;margin-top:34px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:26px 30px;border-radius:22px;border:1px solid rgba(255,255,255,.09);background:linear-gradient(100deg,rgba(0,240,255,.08),rgba(139,92,255,.08),rgba(255,43,214,.08))}
+.cta h3{font-family:var(--F);font-size:20px}
+.cta p{color:#c8d6e5;font-size:14px;margin-top:6px}
+.btn{font-weight:700;font-size:14px;padding:14px 22px;border-radius:14px;background:linear-gradient(90deg,var(--c),var(--v),var(--m));color:#000;box-shadow:0 0 26px rgba(139,92,255,.6);white-space:nowrap;transition:.3s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 0 44px rgba(255,43,214,.8)}
+@media(max-width:700px){
+.wrap{padding:30px 14px}
+.hd{grid-template-columns:1fr;gap:20px;margin-bottom:22px}
+h1{font-size:34px}.sub{font-size:14px}
+.stats{gap:8px}.st{min-width:0;flex:1;padding:10px 6px}.st b{font-size:20px}.st small{font-size:8px}
+.lib{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+.side{flex-direction:row;overflow-x:auto;padding:12px;gap:6px;border-right:0;border-bottom:1px solid rgba(255,255,255,.07);scrollbar-width:none}
+.side h4{display:none}
+.cat{flex:none;padding:8px 10px;font-size:12px;white-space:nowrap}
+.side{flex:none;min-height:58px;align-items:center}
+.cv .ab{display:none}
+.rand{flex:none;margin:0;padding:8px 10px;font-size:12px}
+.bar{padding:12px}
+.grid{grid-template-columns:1fr 1fr;gap:10px;padding:12px}.pager{padding:10px;gap:6px}.pg{min-width:32px;height:32px}
+.cv{height:90px}.cv .gl{font-size:30px}
+.bd{padding:10px}.bd h3{font-size:12px}.bd p{font-size:10px}.pl{display:none}
+.dr{width:100%}
+.cta{flex-direction:column;text-align:center;padding:22px 16px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style><title>Works — Reshad</title>
+<style>
+.rx-nav{position:sticky;top:0;z-index:50;background:rgba(0,0,0,.78);backdrop-filter:blur(12px);border-bottom:1px solid rgba(139,92,255,.25)}
+.rx-in{max-width:980px;margin:0 auto;padding:14px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.rx-lg{font-family:Orbitron,system-ui,sans-serif;font-weight:900;font-size:20px;letter-spacing:.06em;background:linear-gradient(90deg,#00f0ff,#8b5cff,#ff2bd6);-webkit-background-clip:text;background-clip:text;color:transparent;text-decoration:none}
+.rx-ln{display:flex;gap:6px}
+.rx-ln a{font:600 13px Inter,system-ui,sans-serif;color:#c8d6e5;text-decoration:none;padding:8px 12px;border-radius:10px;transition:.2s}
+.rx-ln a:hover,.rx-ln a.on{color:#00f0ff;background:rgba(0,240,255,.08);text-shadow:0 0 10px #00f0ff}
+@media(max-width:700px){.rx-in{padding:12px 14px}.rx-lg{font-size:16px}.rx-ln{gap:2px}.rx-ln a{padding:6px 7px;font-size:12px}}
+.rx-ft{display:block;width:100%;border:0;height:210px}
+@media(max-width:700px){.rx-ft{height:130px}}
+</style></head><body>
+<header class="rx-nav"><div class="rx-in"><a class="rx-lg" href="index.html">RESHAD</a><nav class="rx-ln"><a href="index.html">Home</a><a href="works.html" class="on">Works</a><a href="blog.html">Blog</a><a href="contact.html">Contact</a></nav></div></header>
+<canvas id="bg"></canvas>
+<div class="wrap">
+  <div class="hd">
+    <div>
+      <div class="kicker">// Game library</div>
+      <h1>Every world I've built</h1>
+      <p class="sub"><b>61 projects</b> across mobile games, VR rigs, AR apps, AI booths and real hardware for <b>20+ brands</b>. Pick a category, search, or let fate choose.</p>
+    </div>
+    <div class="stats" id="stats"></div>
+  </div>
+
+  <div class="lib" id="lib">
+    <div class="side" id="side"><h4>CATEGORIES</h4></div>
+    <div class="main">
+      <div class="bar">
+        <label class="srch">🔍<input id="q" placeholder="Search games, clients, tech… (e.g. Kinect, VR, Robi)" autocomplete="off"></label>
+        <div class="cnt"><b id="n">0</b> found</div>
+      </div>
+      <div class="grid" id="grid"></div>
+      <div class="pager" id="pager"></div>
+      <aside class="dr" id="dr">
+        <button class="dx" id="dx" aria-label="Close">✕</button>
+        <div class="cv" id="dcv"></div>
+        <div class="di">
+          <div class="ab2" id="dab"></div>
+          <h2 id="dt"></h2>
+          <div class="cl" id="dcl"></div>
+          <p class="ds" id="dds"></p>
+          <dl class="spec" id="dsp"></dl>
+          <a class="yt" id="dyt" href="#" target="_blank" rel="noopener" style="display:none">▶ Watch on YouTube</a>
+        </div>
+        <div class="nav"><button class="nb" id="pv">← Prev</button><button class="nb" id="nx">Next →</button></div>
+      </aside>
+    </div>
+  </div>
+
+  <div class="cta">
+    <div><h3>Got the next one in mind?</h3><p>Games, XR activations, AI experiences — let's build it together.</p></div>
+    <a class="btn" href="contact.html">✉ Start a project</a>
+  </div>
+</div>
+<script>
+(function(){
+var D=[{"c": "live", "t": "Tic Tac Toe Glow", "cl": "Gravitysoft OÜ", "e": "Unity", "p": "Android · iOS", "tg": "Architecture, Optimization, AppLovin MAX", "s": "Flagship neon Tic Tac Toe — 100M+ downloads, 4.2★. Tech direction, optimization and monetization.", "img": "https://play-lh.googleusercontent.com/NuAwoB2IC_mtTvAAXYKastTfhwp7UPX0QlHnBPf6IelCiTgGXKkm70_IMNXwCbgdSGqhd2m_Mrx3zPEshTHO6C4", "gl": "❌⭕"}, {"c": "live", "t": "Spot It: Find the Difference", "cl": "Gravitysoft OÜ", "e": "Unity", "p": "Android", "tg": "Level system, Hints, Monetization", "s": "Find-the-difference puzzler with 10M+ downloads and a 4.3★ rating.", "img": "https://play-lh.googleusercontent.com/4YhrgIYlskpJkNHILmvXvF2hLIH_W38efU3-7GyurYuWE35i3qZ-z8O27Kkv3QOp_wep32SxAZEwSAVooMompGY", "gl": "🔍"}, {"c": "live", "t": "Air Hockey Glow HD", "cl": "Gravitysoft OÜ", "e": "Unity", "p": "Android", "tg": "Physics, Local MP, Optimization", "s": "Neon 2-player air hockey — 500K+ downloads, 4.6★.", "img": "https://play-lh.googleusercontent.com/g_2cdJm2HS21I_h--T3yyWYEvmpuljqFAjSEv4ahiVAZRR_bf2253g34gUSHbw9L4WZrcd_HWl3apLv_eCqu", "gl": "🏒"}, {"c": "live", "t": "myClassmate – Play & Learn", "cl": "ITC Classmate", "e": "Unity", "p": "Android", "tg": "Gamification, Leaderboards", "s": "48 skill games for kids. Led a 5–8 person team; 1M+ downloads.", "img": "", "gl": "🎓"}, {"c": "casual", "t": "Escape Racing", "cl": "Alienide Interactive", "e": "Unity", "p": "Android", "tg": "Endless racing", "s": "Endless highway chase — dodge police and air strikes, upgrade and unlock cars.", "img": "", "gl": "🏎️"}, {"c": "casual", "t": "Paper Plane", "cl": "Alienide Interactive", "e": "Cocos Creator", "p": "FB Messenger", "tg": "Messenger SDK, Heroku", "s": "Tap-and-hold endless flyer with global and friends leaderboards.", "img": "", "gl": "✈️"}, {"c": "casual", "t": "Tour De Rainbow", "cl": "SPA · Akij Foods", "e": "Unity", "p": "Android", "tg": "Puzzle", "s": "30-second picture-matching puzzle for a beverage brand.", "img": ""}, {"c": "casual", "t": "Catch the Pitha Thief", "cl": "Mojo · Akij Foods", "e": "Unity", "p": "PC", "tg": "Cycling machine, Arduino", "s": "Pedal a real bike through Dhaka traffic to chase a cake thief.", "img": "", "gl": "🚲", "yt": "gK0itFS5CT4"}, {"c": "casual", "t": "Mojo “Search” Arcade", "cl": "Mojo · Akij Foods", "e": "Unity", "p": "PC", "tg": "X3D Joystick", "s": "Joystick maze racer built for the Dhaka International Trade Fair.", "img": "", "gl": "🕹️", "yt": "KwTGrbSMPvU"}, {"c": "casual", "t": "Paris Getaway", "cl": "Robi Axiata", "e": "Unity", "p": "PC", "tg": "Tandem bikes, Arduino", "s": "Couples race real tandem bikes to the Eiffel Tower — a Valentine's activation.", "img": "", "gl": "🚲", "yt": "1fCMfUWdh5U"}, {"c": "casual", "t": "TVS Apache Throttle DNA", "cl": "TVS Apache", "e": "Unity", "p": "PC", "tg": "Real bike, Arduino, MPU6050", "s": "A real Apache RTR 150 converted into the game controller.", "img": "", "gl": "🏍️", "yt": "K-dqErTATQY"}, {"c": "casual", "t": "Speed Track Master Racing", "cl": "Speed · Akij Foods", "e": "Unity", "p": "Android", "tg": "PHP, MySQL", "s": "Kart racer with weekly leaderboard prizes and an admin dashboard.", "img": "https://static.wixstatic.com/media/fff274_b95ad2a5050048a6ab6a132073e58978~mv2.jpg", "gl": "🏁", "yt": "L3hzKpbCvmY"}, {"c": "casual", "t": "Agent Fresh", "cl": "Unilever Bangladesh", "e": "Unity", "p": "Android", "tg": "Endless runner", "s": "Endless runner through Dhaka streets fighting evil bacteria.", "img": "", "gl": "🦠"}, {"c": "casual", "t": "Banglalink Nouka Baich", "cl": "Banglalink (Orascom)", "e": "Unity", "p": "PC", "tg": "Xbox Kinect", "s": "Motion-controlled boat race recreating a traditional Bangladeshi festival.", "img": "", "gl": "🚣", "yt": "ZuGG35STcjQ"}, {"c": "casual", "t": "ASUS Crazy Football", "cl": "ASUS Bangladesh", "e": "Unity", "p": "Android · Facebook", "tg": "Unified leaderboard", "s": "World Cup 2014 free-kick game across mobile and Facebook.", "img": "https://static.wixstatic.com/media/fff274_26797d521b604432adbe6560f413c133~mv2.jpg", "gl": "⚽"}, {"c": "casual", "t": "Bondhu Garage Racing", "cl": "Grameenphone (Telenor)", "e": "Unity", "p": "PC", "tg": "Logitech Driving Force GT", "s": "Drive the Bondhu bus, pick up friends and beat the clock.", "img": "", "gl": "🚌"}, {"c": "casual", "t": "Free Kick Mania", "cl": "Pran India", "e": "Unity", "p": "Android · Facebook", "tg": "World Cup 2014", "s": "Free-kick challenge that became popular with Indian players.", "img": "https://static.wixstatic.com/media/fff274_14c0c523c7dc4d689107461666ec06b8~mv2.jpg", "gl": "⚽"}, {"c": "casual", "t": "Luxury of Life", "cl": "British American Tobacco", "e": "Unity", "p": "PC", "tg": "Driving sim gear", "s": "Sail a yacht to discover an island, swim and climb its peak.", "img": "", "gl": "🛥️", "yt": "aIs8GXdAG_8"}, {"c": "casual", "t": "The Navigator", "cl": "British American Tobacco", "e": "Unity", "p": "PC", "tg": "Speed wheel", "s": "Race rival ships through a dynamic storm and sea system.", "img": "", "gl": "⛵", "yt": "4LvJ6n4TRIg"}, {"c": "casual", "t": "Discovery of Fire", "cl": "British American Tobacco", "e": "Unity", "p": "PC", "tg": "Leap Motion", "s": "Use hand gestures to gather wood and light the first fire.", "img": "", "gl": "🔥", "yt": "W4RvbMs7xNI"}, {"c": "casual", "t": "River Island", "cl": "British American Tobacco", "e": "Unity", "p": "PC", "tg": "Xbox Kinect", "s": "Row a real wooden boat to cross a virtual river.", "img": "", "gl": "🚣", "yt": "KJFKwROV3lc"}, {"c": "casual", "t": "Banglalink 3G Booster", "cl": "Banglalink (Orascom)", "e": "Unity", "p": "Web · Facebook", "tg": "PHP, MySQL", "s": "Browser 3D bike racer around Hatirjheel with live leaderboards.", "img": "", "gl": "🏍️", "yt": "YR5AvrQEJgA"}, {"c": "casual", "t": "Evaly Pahela Baishakh", "cl": "Evaly", "e": "Unity", "p": "WebGL", "tg": "Photon PUN 2", "s": "Multiplayer virtual Bengali New Year fair during COVID-19.", "img": "", "yt": "JrQ82BWPAlk"}, {"c": "casual", "t": "Qubee Champion of the Cosmos", "cl": "QUBEE", "e": "Unity", "p": "Web · Facebook", "tg": "Cricket", "s": "Intergalactic cricket — humans vs aliens for World Cup 2015.", "img": "", "gl": "🏏"}, {"c": "hyper", "t": "Cup Stack", "cl": "Alienide Interactive", "e": "Unity", "p": "Android", "tg": "Hyper-casual", "s": "Swipe to stack cups and dodge deadly spikes.", "img": "https://static.wixstatic.com/media/fff274_48ae05a776684a059475a72edfcc2cdc~mv2.webp"}, {"c": "hyper", "t": "Fun Build", "cl": "Alienide Interactive", "e": "Unity", "p": "Android", "tg": "Hyper-casual", "s": "One-tap cannon puzzle that paints colorful art.", "img": "https://static.wixstatic.com/media/fff274_da12fd307116436eb53606717dd83ade~mv2.webp"}, {"c": "hyper", "t": "Splash 'Em", "cl": "Alienide Interactive", "e": "Unity", "p": "Android", "tg": "Hyper-casual", "s": "Splash pedestrians, then outrun the angry crowd.", "img": "https://static.wixstatic.com/media/fff274_0303cdb2407744b8bc03e88bf3708107~mv2.webp"}, {"c": "hyper", "t": "Super Nanny", "cl": "Alienide Interactive", "e": "Unity", "p": "Android", "tg": "Hyper-casual", "s": "Runner where you collect babies and lead them to the playground.", "img": "https://static.wixstatic.com/media/fff274_98d57e024f7f4744b61443e66ec58581~mv2.webp"}, {"c": "hyper", "t": "Super Dash Run", "cl": "Alienide Interactive", "e": "Unity", "p": "Android", "tg": "Hyper-casual", "s": "Dash, smash walls and topple towers.", "img": "https://static.wixstatic.com/media/fff274_f26f36a86d0f415b978a0c4b6c750a73~mv2.webp"}, {"c": "hyper", "t": "Gold Ball Defense", "cl": "Alienide Interactive", "e": "Unity", "p": "Android", "tg": "Hyper-casual", "s": "Guard your gold with unlockable weapons.", "img": "https://static.wixstatic.com/media/fff274_6f586838e9ee4a78b1ed897c671e1bf2~mv2.webp"}, {"c": "hyper", "t": "Push N Run", "cl": "Alienide Interactive", "e": "Unity", "p": "Android", "tg": "Hyper-casual", "s": "Pick the right path, grow your number, win the fight.", "img": "https://static.wixstatic.com/media/fff274_0ee336a21a6a494fa156f6a32122c784~mv2.webp"}, {"c": "hyper", "t": "Heist Driver", "cl": "Alienide Interactive", "e": "Unity", "p": "Android", "tg": "Hyper-casual", "s": "Racing meets shooting in one fast heist.", "img": "https://static.wixstatic.com/media/fff274_9f1d472f3b144d979799d75b513f0725~mv2.webp"}, {"c": "hyper", "t": "Ring Rush 3D", "cl": "Alienide Interactive", "e": "Unity", "p": "Android", "tg": "Hyper-casual", "s": "Grab rings, dodge obstacles, boost your multiplier.", "img": "https://static.wixstatic.com/media/fff274_cbb39cc7f3e74518bd6bfc786cbab445~mv2.webp"}, {"c": "xr", "t": "Go Explore", "cl": "British American Tobacco", "e": "Unity", "p": "Android", "tg": "Vuforia AR", "s": "AR app that unlocks games, music and offers from markers.", "img": "https://static.wixstatic.com/media/fff274_3d47f325799347a0add275c0c978cf4d~mv2.jpg"}, {"c": "xr", "t": "3D Color Magic", "cl": "Savlon Twinkle", "e": "Unity", "p": "Mobile", "tg": "Vuforia AR", "s": "Kids' colouring books whose drawings come alive in AR.", "img": "https://static.wixstatic.com/media/fff274_577429244b334924970d8582d0c1f80a~mv2.png"}, {"c": "xr", "t": "Bijoy Itihas", "cl": "Robi Axiata", "e": "Unity", "p": "Mobile", "tg": "Vuforia AR", "s": "Scan banknotes to unlock Bangladesh's independence story. 🏆 Won 6 awards at Commward 2018.", "img": "", "gl": "🇧🇩", "yt": "X6nbW-xnw-0"}, {"c": "xr", "t": "ISHO AR Home Decor", "cl": "ISHO", "e": "Unity", "p": "Android", "tg": "AR Foundation, ARCore", "s": "Place real furniture in your room before you buy.", "img": "", "gl": "🛋️"}, {"c": "xr", "t": "A Journey to Skitto World", "cl": "Grameenphone (Telenor)", "e": "Unity", "p": "PC", "tg": "HTC Vive", "s": "Retro VR rocket ride to planet Skitto.", "img": "", "gl": "🚀", "yt": "HdLxhdQbNUo"}, {"c": "xr", "t": "Fruit Ninja VR", "cl": "Grameenphone (Telenor)", "e": "Unity", "p": "PC", "tg": "HTC Vive", "s": "Slice and juggle fruit with VR katanas.", "img": "", "gl": "🍉", "yt": "F7jMvv9XleU"}, {"c": "xr", "t": "Into the Blue", "cl": "British American Tobacco", "e": "Unity", "p": "PC", "tg": "HTC Vive, motion rig, Arduino", "s": "Ride a real motion surfboard through giant VR waves.", "img": "", "gl": "🏄", "yt": "Ll0LFHOk6Ek"}, {"c": "xr", "t": "Wing Glider", "cl": "British American Tobacco", "e": "Unity", "p": "PC", "tg": "HTC Vive, motion rig, Arduino", "s": "VR glide from canyon clouds into a high-tech city.", "img": "", "gl": "🪂", "yt": "a48bH1v8dr8"}, {"c": "xr", "t": "Wing Suit", "cl": "Grameenphone (Telenor)", "e": "Unity", "p": "PC", "tg": "Oculus Rift, motion rig", "s": "3G-to-4G wingsuit flight on a moving motion platform.", "img": "", "gl": "🪂", "yt": "hL3r54etxq0"}, {"c": "xr", "t": "Banglalink VR Football", "cl": "Banglalink (Orascom)", "e": "Unity", "p": "Mobile", "tg": "Samsung Gear VR", "s": "Brazil vs Argentina in VR for World Cup 2018.", "img": "", "gl": "⚽", "yt": "4Vj1OAJlOXA"}, {"c": "xr", "t": "Power Train VR Tour", "cl": "Bluescomm Events", "e": "Unity", "p": "PC", "tg": "Oculus Rift DK2", "s": "VR tour of Bangladesh's growing power sector.", "img": ""}, {"c": "xr", "t": "World of Freshness", "cl": "Clemon · Akij Foods", "e": "Unity", "p": "PC", "tg": "Oculus Rift DK2", "s": "VR scuba treasure hunt at a beach carnival.", "img": "", "gl": "🤿", "yt": "TvF29_5FGFc"}, {"c": "xr", "t": "Boropukuria Coal Mine Tour", "cl": "Ministry of Power", "e": "Unity", "p": "PC", "tg": "Oculus Rift", "s": "VR documentary of Bangladesh's only coal mine.", "img": "", "yt": "vkLhzCt_TbI"}, {"c": "xr", "t": "Robi Cricket Mania", "cl": "Robi Axiata", "e": "Unity", "p": "PC", "tg": "Kinect, Oculus Rift DK2", "s": "Bat in VR with full-body Kinect tracking.", "img": "", "gl": "🏏", "yt": "zgzAp2w3vlA"}, {"c": "xr", "t": "Go Beyond Racing", "cl": "Grameenphone (Telenor)", "e": "Unity", "p": "PC", "tg": "Oculus Rift, racing seat", "s": "VR racer with wheel and racing seat.", "img": "", "gl": "🏁", "yt": "gjaxlosfzZ0"}, {"c": "xr", "t": "Big Kahuna", "cl": "British American Tobacco", "e": "Unity", "p": "PC", "tg": "HTC Vive, hand tracking", "s": "Deep-sea VR treasure dive — watch your oxygen and the shark.", "img": "", "gl": "🦈", "yt": "RkQqPwGRe2o"}, {"c": "apps", "t": "DW 2020 Virtual Expo", "cl": "ICT Division, Bangladesh", "e": "Unity", "p": "Android · iOS · WebGL", "tg": "Photon PUN 2, live streaming", "s": "Virtual Digital World 2020 — 290+ exhibitors, ~2M visitors.", "img": "", "gl": "🏛️", "yt": "R57JjASAim8"}, {"c": "apps", "t": "Ultimate Player", "cl": "British American Tobacco", "e": "Unity", "p": "Android · iOS", "tg": "Mapbox", "s": "Location-based race app for field officers.", "img": "https://static.wixstatic.com/media/fff274_069c78cedc5e49afa329ecacadaf3902~mv2.png", "gl": "🗺️"}, {"c": "apps", "t": "Bata Shoe Size Try-On", "cl": "Bata", "e": "Unity + Python", "p": "Android", "tg": "OpenCV, Flask, GCP", "s": "Measures your foot from a photo and finds your Bata size.", "img": "", "gl": "👟"}, {"c": "interactive", "t": "bKash AI Photo Booth", "cl": "bKash", "e": "Unity + Python", "p": "PC", "tg": "FastAPI, Inswapper AI", "s": "AI face-swap with your favourite hero, plus QR download.", "img": "", "gl": "🤖"}, {"c": "interactive", "t": "Virtual Fitting Room", "cl": "Grameenphone (Telenor)", "e": "Unity", "p": "PC", "tg": "Xbox Kinect", "s": "Try on outfits with gestures and body mapping.", "img": "", "gl": "👕", "yt": "UoygXJPvk9Y"}, {"c": "interactive", "t": "Motion Activated Wall", "cl": "Grey Advertising", "e": "Unity", "p": "PC", "tg": "Kinect 2.0", "s": "18-ft LED wall that reacts to people walking by.", "img": "", "yt": "Ji3hhEUv8FE"}, {"c": "interactive", "t": "Super Petrochemical Tour", "cl": "Super Petrochemical", "e": "Unity", "p": "PC", "tg": "Touchscreen", "s": "Interactive fly-through of a fuel plant for an energy fair.", "img": "", "yt": "wKn_iuUA82k"}, {"c": "interactive", "t": "Robi Experience Center AV", "cl": "Robi Axiata", "e": "Unity", "p": "PC", "tg": "Weather API, 47-ft LED", "s": "Live AV that shifts with real time and weather.", "img": ""}, {"c": "embedded", "t": "Automatic Firing Assessment", "cl": "Bangladesh Army", "e": "Unity", "p": "PC", "tg": "OpenCV, ML, custom scanner", "s": "Scans targets and scores shooters automatically.", "img": "", "gl": "🎯"}, {"c": "embedded", "t": "The Maze", "cl": "Grameenphone (Telenor)", "e": "Unity", "p": "PC", "tg": "Leap Motion, Arduino", "s": "Robotic maze table steered by hand movement.", "img": "", "gl": "🌀", "yt": "iagD8rUIoU8"}, {"c": "embedded", "t": "Tank Simulator", "cl": "Bangladesh Army", "e": "Unity", "p": "PC", "tg": "Arduino, actuators", "s": "Tank training demo with hardware actuators.", "img": "", "gl": "🛡️"}, {"c": "embedded", "t": "Army Training Simulators", "cl": "Bangladesh Army (EERT)", "e": "UDK", "p": "PC", "tg": "UnrealScript", "s": "Tank, driving, ATGM and mining simulators.", "img": "", "gl": "🛡️"}],C=[["all", "All Projects", "🕹️", "#ffffff"], ["live", "Live Hits", "🔥", "#00f0ff"], ["casual", "Brand Games", "🎲", "#ff2bd6"], ["hyper", "Hyper-Casual", "⚡", "#ffd84d"], ["xr", "AR / VR", "🥽", "#8b5cff"], ["apps", "Apps & AI", "📱", "#39ff88"], ["interactive", "Interactive", "🌐", "#ff7a2b"], ["embedded", "Hardware & Sims", "🤖", "#00ffa3"]],cm={};C.forEach(function(c){cm[c[0]]=c});
+var K2={live:'#8b5cff',casual:'#ffd84d',hyper:'#ff2bd6',xr:'#00f0ff',apps:'#00f0ff',interactive:'#ff2bd6',embedded:'#39ff88'};
+var cur='all',q='',list=[],idx=-1,pg=0,PS=matchMedia('(max-width:700px)').matches?8:9;
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+/* stats */
+function cnt(c){return D.filter(function(d){return c=='all'||d.c==c}).length}
+var games=D.filter(function(d){return /live|casual|hyper/.test(d.c)}).length;
+[[D.length,'Projects','#00f0ff'],[games,'Games','#ff2bd6'],[cnt('xr'),'AR / VR','#8b5cff'],[cnt('embedded')+cnt('interactive'),'Hardware & AI','#39ff88']].forEach(function(s){document.getElementById('stats').insertAdjacentHTML('beforeend','<div class="st" style="--k:'+s[2]+'"><b data-to="'+s[0]+'">0</b><small>'+s[1]+'</small></div>')});
+/* sidebar */
+var side=document.getElementById('side');
+C.forEach(function(c){var b=document.createElement('button');b.className='cat'+(c[0]=='all'?' on':'');b.style.setProperty('--k',c[3]=='#ffffff'?'#00f0ff':c[3]);b.innerHTML='<i>'+c[2]+'</i><span>'+c[1]+'</span><em>'+cnt(c[0])+'</em>';b.onclick=function(){cur=c[0];side.querySelectorAll('.cat').forEach(function(x){x.classList.remove('on')});b.classList.add('on');close();render()};side.appendChild(b)});
+var rb=document.createElement('button');rb.className='rand';rb.textContent='🎲 Surprise me';rb.onclick=function(){cur='all';q='';document.getElementById('q').value='';side.querySelectorAll('.cat').forEach(function(x,i){x.classList.toggle('on',i==0)});render();open(Math.floor(Math.random()*list.length))};side.appendChild(rb);
+function thumb(d,big){if(d.yt)return 'https://i.ytimg.com/vi/'+d.yt+'/'+(big?'hqdefault':'mqdefault')+'.jpg';if(d.img)return d.img+(d.img.indexOf('googleusercontent')>-1?'=w'+(big?720:480):'/v1/fill/w_'+(big?800:480)+',h_'+(big?400:240)+',al_c,q_80/c.jpg');return ''}
+function cover(d,big){var c=cm[d.c],u=thumb(d,big);return (u?'<img loading="lazy" src="'+u+'" alt="">'+(big&&d.yt?'<span class="play">▶</span>':''):'<span class="gl">'+(d.gl||c[2])+'</span>')+'<span class="ab">'+c[1]+'</span>'}
+function sty(d){var c=cm[d.c];return '--k:'+c[3]+';--k2:'+(K2[d.c]||'#8b5cff')}
+var grid=document.getElementById('grid');
+function render(keep){PS=innerWidth<=700?8:9;if(!keep)pg=0;var s=q.toLowerCase();list=D.filter(function(d){return (cur=='all'||d.c==cur)&&(!s||(d.t+' '+d.cl+' '+d.e+' '+d.p+' '+d.tg+' '+d.s).toLowerCase().indexOf(s)>-1)});document.getElementById('n').textContent=list.length;
+if(!list.length){document.getElementById('pager').innerHTML='';grid.innerHTML='<div class="empty"><b>No match. Yet.</b>Try “VR”, “Kinect”, “Unity” or a brand name.</div>';return}
+var np=Math.ceil(list.length/PS);if(pg>=np)pg=np-1;var st=pg*PS,vis=list.slice(st,st+PS);drawPager(np);
+grid.innerHTML=vis.map(function(d,j){var i=st+j;return '<div class="card" data-i="'+i+'" style="'+sty(d)+';animation-delay:'+Math.min(i,12)*.03+'s"><div class="cv">'+cover(d)+'</div><div class="bd"><h3>'+esc(d.t)+'</h3><p>'+esc(d.cl)+'</p><div class="pl"><span>'+esc(d.e)+'</span><span>'+esc(d.p)+'</span></div></div></div>'}).join('');
+grid.querySelectorAll('.card').forEach(function(el){el.onclick=function(){open(+el.dataset.i)}})}
+function drawPager(np){var p=document.getElementById('pager'),h='<button class="pg" data-p="'+(pg-1)+'"'+(pg==0?' disabled':'')+'>‹</button>';if(PS<9){h+='<span class="pg on" style="cursor:default">'+(pg+1)+' / '+np+'</span>'}else{for(var k=0;k<np;k++)h+='<button class="pg'+(k==pg?' on':'')+'" data-p="'+k+'">'+(k+1)+'</button>'}h+='<button class="pg" data-p="'+(pg+1)+'"'+(pg>=np-1?' disabled':'')+'>›</button>';p.innerHTML=h;p.querySelectorAll('button.pg').forEach(function(b){b.onclick=function(){if(b.disabled)return;pg=+b.dataset.p;close();render(1)}})}
+var dr=document.getElementById('dr');
+function open(i){if(!list.length)return;idx=(i+list.length)%list.length;var np2=Math.floor(idx/PS);if(np2!=pg){pg=np2;render(1)}var d=list[idx],c=cm[d.c];var y=document.getElementById('dyt');if(d.yt){y.style.display='inline-flex';y.href='https://www.youtube.com/watch?v='+d.yt}else y.style.display='none';dr.setAttribute('style',sty(d));document.getElementById('dcv').innerHTML=cover(d,1);document.getElementById('dab').textContent=c[2]+' '+c[1];document.getElementById('dt').textContent=d.t;document.getElementById('dcl').textContent='for '+d.cl;document.getElementById('dds').textContent=d.s;
+document.getElementById('dsp').innerHTML=[['Engine',d.e],['Platform',d.p],['Tech',d.tg],['Client',d.cl]].filter(function(r){return r[1]}).map(function(r){return '<dt>'+r[0]+'</dt><dd>'+esc(r[1])+'</dd>'}).join('');dr.classList.add('open');var cvv=document.getElementById('dcv');cvv.onclick=d.yt?function(){cvv.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+d.yt+'?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>'}:null}
+function close(){dr.classList.remove('open');var cvv=document.getElementById('dcv');if(cvv.querySelector('iframe'))cvv.innerHTML=''}
+document.getElementById('dx').onclick=close;document.getElementById('pv').onclick=function(){open(idx-1)};document.getElementById('nx').onclick=function(){open(idx+1)};
+addEventListener('keydown',function(e){if(!dr.classList.contains('open'))return;if(e.key=='Escape')close();if(e.key=='ArrowRight')open(idx+1);if(e.key=='ArrowLeft')open(idx-1)});
+var t;document.getElementById('q').oninput=function(e){clearTimeout(t);t=setTimeout(function(){q=e.target.value.trim();close();render()},120)};
+render();
+/* counters */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.querySelectorAll('[data-to]').forEach(function(el){var to=+el.dataset.to,t0=null;function f(t){t0=t0||t;var p=Math.min((t-t0)/1400,1);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)});io.unobserve(e.target)}})},{threshold:.2});io.observe(document.getElementById('stats'));
+/* particles */
+var cv=document.getElementById('bg'),cx=cv.getContext('2d'),P=[],W,H,cols=['#00f0ff','#ff2bd6','#8b5cff','#ffd84d','#39ff88'],R=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function rs(){W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight;P=[];for(var i=0;i<40;i++)P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,r:Math.random()*1.8+.8,c:cols[i%5]})}
+function fr(){cx.clearRect(0,0,W,H);P.forEach(function(p){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fillStyle=p.c;cx.shadowBlur=10;cx.shadowColor=p.c;cx.fill()});if(!R)requestAnimationFrame(fr)}
+rs();fr();addEventListener('resize',rs);addEventListener('resize',function(){if((innerWidth<=700?8:9)!=PS){close();render()}});
+})();
+</script>
+<iframe class="rx-ft" src="footer.html" title="Footer" scrolling="no"></iframe>
+</body></html>

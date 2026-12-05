@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--c:#00f0ff;--m:#ff2bd6;--v:#8b5cff;--y:#ffd84d;--g:#39ff88;--mu:#93a4b8;--F:Orbitron,'Segoe UI',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#000;color:#e9f4ff;font-family:Inter,system-ui,sans-serif}
+a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit;color:inherit}
+#bg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.w{position:relative;max-width:980px;margin:0 auto;padding:46px 28px 40px;display:grid;grid-template-columns:1fr 1.1fr;gap:36px}
+.k{font-family:var(--F);font-size:12px;letter-spacing:.4em;color:var(--c);text-shadow:0 0 12px var(--c);margin-bottom:12px}
+h1{font-family:var(--F);font-weight:900;font-size:50px;line-height:1.05;background:linear-gradient(100deg,var(--c),var(--v) 40%,var(--m) 70%,var(--y));background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 6s ease-in-out infinite;filter:drop-shadow(0 0 20px rgba(139,92,255,.5))}
+@keyframes sh{50%{background-position:100%}}
+.lead{color:#c8d6e5;font-size:16px;line-height:1.6;margin:16px 0 24px}
+.cards{display:grid;gap:12px}
+.cd{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:16px;border:1px solid rgba(255,255,255,.09);background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.01));transition:.3s;cursor:pointer}
+.cd:hover{border-color:var(--kk);box-shadow:0 0 26px -6px var(--kk);transform:translateX(6px)}
+.ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:color-mix(in srgb,var(--kk) 14%,transparent);border:1px solid var(--kk);box-shadow:0 0 16px -4px var(--kk);flex:none}
+.cd small{display:block;font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--mu)}
+.cd b{font-size:15px;font-weight:600}
+.cd em{margin-left:auto;font-style:normal;font-size:11px;font-weight:700;color:var(--kk);opacity:0;transition:.3s}
+.cd:hover em{opacity:1}
+.st{display:flex;align-items:center;gap:10px;margin-top:20px;font-size:13px;color:#c8d6e5}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--g);box-shadow:0 0 12px var(--g);animation:pl 1.6s ease-in-out infinite}
+@keyframes pl{50%{opacity:.35}}
+form{position:relative;padding:28px;border-radius:22px;border:1px solid rgba(255,255,255,.1);background:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.012));box-shadow:0 0 60px -22px rgba(139,92,255,.7);overflow:hidden}
+form:before{content:"";position:absolute;inset:-60%;background:conic-gradient(from 0deg,transparent,rgba(0,240,255,.12),transparent 30%,rgba(255,43,214,.12),transparent 60%);animation:sp 12s linear infinite;pointer-events:none}
+@keyframes sp{to{transform:rotate(360deg)}}
+form>*{position:relative}
+form h2{font-family:var(--F);font-size:20px;margin-bottom:6px}
+form p.s{font-size:13px;color:var(--mu);margin-bottom:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.chip{font-size:12px;font-weight:600;padding:8px 12px;border-radius:99px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.03);cursor:pointer;transition:.25s}
+.chip:hover{border-color:var(--c)}
+.chip.on{background:linear-gradient(90deg,var(--c),var(--v));color:#000;border-color:transparent;box-shadow:0 0 18px -4px var(--c)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.f{position:relative;margin-bottom:12px}
+.f input,.f textarea{width:100%;padding:18px 14px 8px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(0,0,0,.45);outline:0;font-size:14px;transition:.25s;resize:none}
+.f textarea{height:120px}
+.f label{position:absolute;left:14px;top:14px;font-size:14px;color:#7f90a4;pointer-events:none;transition:.2s}
+.f input:focus,.f textarea:focus{border-color:var(--c);box-shadow:0 0 0 3px rgba(0,240,255,.12),0 0 20px -6px var(--c)}
+.f input:focus+label,.f input:not(:placeholder-shown)+label,.f textarea:focus+label,.f textarea:not(:placeholder-shown)+label{top:5px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--c)}
+.btn{width:100%;padding:15px;border:0;border-radius:14px;cursor:pointer;font-weight:800;font-size:15px;background:linear-gradient(90deg,var(--c),var(--v),var(--m));background-size:200%;color:#000;box-shadow:0 0 28px rgba(139,92,255,.6);transition:.35s}
+.btn:hover{background-position:100%;box-shadow:0 0 44px rgba(255,43,214,.8);transform:translateY(-2px)}
+.ok{margin-top:12px;font-size:13px;color:var(--g);min-height:18px;text-shadow:0 0 10px var(--g)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,40px);opacity:0;padding:10px 16px;border-radius:12px;background:#0b0a14;border:1px solid var(--g);color:var(--g);font-size:13px;transition:.35s;z-index:9}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:700px){.w{grid-template-columns:1fr;padding:30px 14px;gap:26px}h1{font-size:34px}.lead{font-size:14px}form{padding:20px 16px}.row{grid-template-columns:1fr;gap:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style><title>Contact — Reshad</title>
+<style>
+.rx-nav{position:sticky;top:0;z-index:50;background:rgba(0,0,0,.78);backdrop-filter:blur(12px);border-bottom:1px solid rgba(139,92,255,.25)}
+.rx-in{max-width:980px;margin:0 auto;padding:14px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.rx-lg{font-family:Orbitron,system-ui,sans-serif;font-weight:900;font-size:20px;letter-spacing:.06em;background:linear-gradient(90deg,#00f0ff,#8b5cff,#ff2bd6);-webkit-background-clip:text;background-clip:text;color:transparent;text-decoration:none}
+.rx-ln{display:flex;gap:6px}
+.rx-ln a{font:600 13px Inter,system-ui,sans-serif;color:#c8d6e5;text-decoration:none;padding:8px 12px;border-radius:10px;transition:.2s}
+.rx-ln a:hover,.rx-ln a.on{color:#00f0ff;background:rgba(0,240,255,.08);text-shadow:0 0 10px #00f0ff}
+@media(max-width:700px){.rx-in{padding:12px 14px}.rx-lg{font-size:16px}.rx-ln{gap:2px}.rx-ln a{padding:6px 7px;font-size:12px}}
+.rx-ft{display:block;width:100%;border:0;height:210px}
+@media(max-width:700px){.rx-ft{height:130px}}
+</style></head><body>
+<header class="rx-nav"><div class="rx-in"><a class="rx-lg" href="index.html">RESHAD</a><nav class="rx-ln"><a href="index.html">Home</a><a href="works.html">Works</a><a href="blog.html">Blog</a><a href="contact.html" class="on">Contact</a></nav></div></header>
+<canvas id="bg"></canvas>
+<div class="w">
+  <div>
+    <div class="k">// Ready player two?</div>
+    <h1>Let's build something legendary</h1>
+    <p class="lead">Scaling a live game, planning an XR activation or need a Unity lead? Drop a message — I read every one.</p>
+    <div class="cards">
+      <div class="cd" style="--kk:#00f0ff" data-copy="reshad.hstu@gmail.com"><div class="ic">✉️</div><div><small>Email</small><b>reshad.hstu@gmail.com</b></div><em>COPY</em></div>
+      <div class="cd" style="--kk:#ff2bd6" data-copy="+8801712527577"><div class="ic">📞</div><div><small>Phone</small><b>+880 1712 527577</b></div><em>COPY</em></div>
+      <a class="cd" style="--kk:#8b5cff" href="https://www.linkedin.com/in/reshadhstu/" target="_blank" rel="noopener"><div class="ic">💼</div><div><small>LinkedIn</small><b>in/reshadhstu</b></div><em>OPEN ↗</em></a>
+      <a class="cd" style="--kk:#ffd84d" href="https://github.com/reshadhstu" target="_blank" rel="noopener"><div class="ic">🐙</div><div><small>GitHub</small><b>reshadhstu</b></div><em>OPEN ↗</em></a>
+    </div>
+    <div class="st"><span class="dot"></span>Based in Dhaka, Bangladesh · working with teams worldwide</div>
+  </div>
+  <form id="fm" novalidate>
+    <h2>Send a message</h2>
+    <p class="s">What are we building?</p>
+    <div class="chips" id="ch"><span class="chip on">Game project</span><span class="chip">Unity consulting</span><span class="chip">AR / VR</span><span class="chip">Hiring</span><span class="chip">Just saying hi</span></div>
+    <div class="row">
+      <div class="f"><input id="nm" placeholder=" " required><label for="nm">Your name</label></div>
+      <div class="f"><input id="em" type="email" placeholder=" " required><label for="em">Your email</label></div>
+    </div>
+    <div class="f"><input id="sb" placeholder=" "><label for="sb">Subject</label></div>
+    <div class="f"><textarea id="ms" placeholder=" " required></textarea><label for="ms">Message</label></div>
+    <button class="btn" type="submit">⚡ Send message</button>
+    <div class="ok" id="ok"></div>
+  </form>
+</div>
+<div class="toast" id="tst">Copied!</div>
+<script>
+(function(){
+var topic='Game project';
+document.querySelectorAll('.chip').forEach(function(c){c.onclick=function(){document.querySelectorAll('.chip').forEach(function(x){x.classList.remove('on')});c.classList.add('on');topic=c.textContent}});
+var t=document.getElementById('tst');
+function toast(s){t.textContent=s;t.classList.add('on');setTimeout(function(){t.classList.remove('on')},1600)}
+document.querySelectorAll('[data-copy]').forEach(function(c){c.onclick=function(){var v=c.dataset.copy;(navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(v):Promise.reject()).then(function(){toast('Copied '+v)}).catch(function(){var a=document.createElement('textarea');a.value=v;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast('Copied '+v)}catch(e){toast(v)}a.remove()})}});
+document.getElementById('fm').onsubmit=function(e){e.preventDefault();var n=document.getElementById('nm').value.trim(),em=document.getElementById('em').value.trim(),sb=document.getElementById('sb').value.trim(),ms=document.getElementById('ms').value.trim(),ok=document.getElementById('ok');
+if(!n||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)||!ms){ok.style.color='#ff2bd6';ok.textContent='Please add your name, a valid email and a message.';return}
+var subj='['+topic+'] '+(sb||'Hello from '+n);var body=ms+'\n\n— '+n+' ('+em+')';
+var a=document.createElement('a');a.href='mailto:reshad.hstu@gmail.com?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);a.target='_top';document.body.appendChild(a);a.click();a.remove();
+ok.style.color='';ok.textContent='✔ Your email app is opening with the message ready to send.'};
+var cv=document.getElementById('bg'),cx=cv.getContext('2d'),P=[],W,H,cols=['#00f0ff','#ff2bd6','#8b5cff','#ffd84d','#39ff88'],R=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function rs(){W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight;P=[];for(var i=0;i<45;i++)P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,r:Math.random()*1.8+.8,c:cols[i%5]})}
+function fr(){cx.clearRect(0,0,W,H);P.forEach(function(p){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fillStyle=p.c;cx.shadowBlur=10;cx.shadowColor=p.c;cx.fill()});if(!R)requestAnimationFrame(fr)}
+rs();fr();addEventListener('resize',rs);
+})();
+</script>
+<iframe class="rx-ft" src="footer.html" title="Footer" scrolling="no"></iframe>
+</body></html>

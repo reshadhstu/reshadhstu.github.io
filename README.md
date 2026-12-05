@@ -4,34 +4,20 @@ Neon, game-tech portfolio of **Reshad Bin Kibria** — Technical Director & Lead
 
 **Live:** https://reshadhstu.github.io
 
-Built with **React + Vite + Tailwind CSS + GSAP + Three.js**, deployed to **GitHub Pages** by GitHub Actions on every push to `main`.
+Plain static HTML/CSS/JS — no build step, no framework. GitHub Pages serves the `main` branch directly.
 
-## Features
-- Interactive Three.js hero (neon core, orbit rings, particle galaxy that follows the pointer)
-- GSAP scroll animations, animated counters and a scroll-drawn career timeline
-- Skills radar chart + tech stack
-- 61-project game library with categories, search, screenshots and in-page YouTube videos
-- Playable Tic Tac Toe vs. AI
-- Dev-log blog, contact form (opens the visitor's email app), downloadable CV
-- Mobile-first, respects `prefers-reduced-motion`
-
-## Edit content
-| What | File |
+## Pages
+| File | Page |
 |---|---|
-| Bio, stats, featured games, career, skills, clients | `src/site.js` |
-| Project library | `src/projects.js` |
-| Blog posts | `src/posts.js` |
-| CV PDF | `public/Reshad-Bin-Kibria-CV.pdf` |
+| `index.html` | Home — hero, stats, Tic Tac Toe vs AI, shipped games, career, skills |
+| `works.html` | Game library — 61 projects, categories, search, screenshots, YouTube videos |
+| `blog.html` | Dev log — list of posts |
+| `post-*.html` | Blog posts |
+| `contact.html` | Contact |
+| `footer.html` | Shared footer (loaded in an iframe by every page) |
 
-## Run locally
-```bash
-npm install
-npm run dev      # http://localhost:5173
-npm run build    # production build in dist/
-```
+## Editing
+- Project list: the `var D=[...]` array inside `works.html` (one object per project: `t` title, `cl` client, `c` category, `yt` YouTube id, `img` thumbnail).
+- Text: edit the HTML of each page directly on GitHub — the site updates about a minute after you commit.
 
-## Deploy
-Push to `main` → the **Deploy to GitHub Pages** workflow builds and publishes.
-One-time setup: *Settings → Pages → Source: GitHub Actions*.
-
-Routes use the URL hash (`#/works`, `#/blog/<slug>`), so the site works on any static host with no server config.
+Note: the profile photo and some thumbnails load from Wix's image CDN.

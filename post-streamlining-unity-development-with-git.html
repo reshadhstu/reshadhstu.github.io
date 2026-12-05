@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--c:#00f0ff;--m:#ff2bd6;--v:#8b5cff;--y:#ffd84d;--F:Orbitron,'Segoe UI',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#000;color:#e9f4ff;font-family:Inter,system-ui,sans-serif}
+#bg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.w{position:relative;max-width:980px;margin:0 auto;padding:44px 28px 26px}
+.k{font-family:var(--F);font-size:12px;letter-spacing:.4em;color:var(--c);text-shadow:0 0 12px var(--c);margin-bottom:12px}
+h1{font-family:var(--F);font-weight:900;font-size:50px;line-height:1.05;background:linear-gradient(100deg,var(--c),var(--v) 40%,var(--m) 70%,var(--y));background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 6s ease-in-out infinite;filter:drop-shadow(0 0 20px rgba(139,92,255,.5))}
+@keyframes sh{50%{background-position:100%}}
+.term{margin-top:18px;display:inline-flex;align-items:center;gap:10px;padding:12px 16px;border-radius:12px;border:1px solid rgba(57,255,136,.35);background:rgba(57,255,136,.05);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;color:#c9ffe0}
+.term b{color:#39ff88}
+.cur{display:inline-block;width:8px;height:16px;background:#39ff88;box-shadow:0 0 10px #39ff88;animation:bl 1s steps(1) infinite;vertical-align:-3px}
+@keyframes bl{50%{opacity:0}}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.tags span{font-size:12px;font-weight:600;padding:6px 12px;border-radius:99px;border:1px solid color-mix(in srgb,var(--k) 55%,transparent);color:var(--k);background:color-mix(in srgb,var(--k) 7%,transparent)}
+.line{position:absolute;left:28px;right:28px;bottom:0;height:1px;background:linear-gradient(90deg,var(--c),var(--v),var(--m),transparent);box-shadow:0 0 10px var(--v)}
+@media(max-width:700px){.w{padding:30px 14px 20px}h1{font-size:32px}.term{font-size:12px}.line{left:14px;right:14px}}
+</style><title>Streamlining Unity Development with Git: A Guide to Version Control — Reshad</title>
+<style>
+.rx-nav{position:sticky;top:0;z-index:50;background:rgba(0,0,0,.78);backdrop-filter:blur(12px);border-bottom:1px solid rgba(139,92,255,.25)}
+.rx-in{max-width:980px;margin:0 auto;padding:14px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.rx-lg{font-family:Orbitron,system-ui,sans-serif;font-weight:900;font-size:20px;letter-spacing:.06em;background:linear-gradient(90deg,#00f0ff,#8b5cff,#ff2bd6);-webkit-background-clip:text;background-clip:text;color:transparent;text-decoration:none}
+.rx-ln{display:flex;gap:6px}
+.rx-ln a{font:600 13px Inter,system-ui,sans-serif;color:#c8d6e5;text-decoration:none;padding:8px 12px;border-radius:10px;transition:.2s}
+.rx-ln a:hover,.rx-ln a.on{color:#00f0ff;background:rgba(0,240,255,.08);text-shadow:0 0 10px #00f0ff}
+@media(max-width:700px){.rx-in{padding:12px 14px}.rx-lg{font-size:16px}.rx-ln{gap:2px}.rx-ln a{padding:6px 7px;font-size:12px}}
+.rx-ft{display:block;width:100%;border:0;height:210px}
+@media(max-width:700px){.rx-ft{height:130px}}
+</style><style>
+.pw{max-width:780px;margin:0 auto;padding:34px 20px 60px;font-family:Inter,system-ui,sans-serif;color:#e9f4ff}
+.back{display:inline-flex;gap:8px;padding:10px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.18);color:#e9f4ff;text-decoration:none;font-weight:600;font-size:14px;transition:.25s}
+.back:hover{border-color:#00f0ff;color:#00f0ff;box-shadow:0 0 18px -4px #00f0ff}
+.meta{color:#93a4b8;font-size:13px;margin-top:26px}
+.pt{font-family:Orbitron,system-ui,sans-serif;font-weight:900;font-size:38px;line-height:1.15;margin-top:10px;background:linear-gradient(100deg,#00f0ff,#8b5cff 45%,#ff2bd6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cover{width:100%;border-radius:18px;background:#fff;margin:26px 0 8px}
+.pb h2{font-family:Orbitron,system-ui,sans-serif;font-size:22px;color:#00f0ff;text-shadow:0 0 12px rgba(0,240,255,.5);margin:38px 0 10px}
+.pb h3{font-size:18px;margin:24px 0 8px}
+.pb p,.pb li{color:#c8d6e5;line-height:1.8;font-size:16px}.pb p{margin:14px 0}
+.pb ol,.pb ul{padding-left:22px;margin:12px 0}
+.pb pre{background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:14px 16px;overflow-x:auto;margin:16px 0}
+.pb code{font-family:ui-monospace,Menlo,Consolas,monospace;color:#39ff88;font-size:14px}
+.cmds{border:1px solid rgba(255,255,255,.1);border-radius:12px;overflow:hidden;margin:12px 0}
+.cmds div{display:grid;grid-template-columns:1.1fr 1fr;gap:14px;padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.05)}
+.cmds div:last-child{border:0}.cmds span{color:#c8d6e5;font-size:14px}.cmds code{word-break:break-all}
+.end{margin-top:46px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:20px;border-radius:16px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03)}
+.cta2{padding:11px 18px;border-radius:12px;background:linear-gradient(90deg,#00f0ff,#8b5cff,#ff2bd6);color:#000;font-weight:700;text-decoration:none}
+@media(max-width:700px){.pt{font-size:26px}.cmds div{grid-template-columns:1fr;gap:4px}}
+</style></head><body>
+<header class="rx-nav"><div class="rx-in"><a class="rx-lg" href="index.html">RESHAD</a><nav class="rx-ln"><a href="index.html">Home</a><a href="works.html">Works</a><a href="blog.html" class="on">Blog</a><a href="contact.html">Contact</a></nav></div></header>
+<article class="pw"><a class="back" href="blog.html">← All posts</a>
+<div class="meta">2023-01-01 · 3 min read</div><h1 class="pt">Streamlining Unity Development with Git: A Guide to Version Control</h1>
+<img class="cover" src="https://static.wixstatic.com/media/fff274_82eaf1c39d8f49a2843515318be403a8~mv2.png" alt=""><div class="pb"><p>Version control is an indispensable tool for modern software development, and Unity projects are no exception. Git, a popular version control system, allows developers to collaborate efficiently, track changes, and manage project versions effectively. In this post we explore the Git commands that streamline Unity development and keep your team’s workflow smooth.</p><p>Before diving into Git commands, make sure Git is installed on your system — download it from git-scm.com. You can also use Sourcetree, a GUI-based Git client, but here we will use Git SCM with Unity.</p><h2>Open a Git Bash terminal</h2><h3>Windows</h3><ol><li>Open the Start menu and search for “Git Bash”, then click it.</li><li>Or open the folder you want, right-click on empty space and choose “Git Bash Here”.</li></ol><h3>macOS</h3><ol><li>Open Finder and navigate to the folder.</li><li>Right-click (or Control-click) the folder.</li><li>Choose Services → New Terminal at Folder.</li></ol><p>The terminal opens in the selected directory and you can start running Git commands there.</p><h2>Initialize the repository</h2><p>Open your Unity project folder in a terminal and initialize a new repository:</p><pre><code>git init</code></pre><p>This creates a hidden .git directory where Git stores all version-control data.</p><h2>Add a .gitignore for Unity</h2><p>To avoid cluttering the repository with generated files, create a .gitignore. Files and folders listed there are not tracked:</p><pre><code>echo &quot;Library/&quot; &gt;&gt; .gitignore
+echo &quot;Temp/&quot; &gt;&gt; .gitignore
+echo &quot;obj/&quot; &gt;&gt; .gitignore
+echo &quot;*.csproj&quot; &gt;&gt; .gitignore
+echo &quot;*.unityproj&quot; &gt;&gt; .gitignore
+echo &quot;*.sln&quot; &gt;&gt; .gitignore</code></pre><p>For documentation, add a README.md:</p><pre><code>echo &quot;# Your Unity Project README&quot; &gt;&gt; README.md
+echo &quot;This repository contains my awesome Unity project.&quot; &gt;&gt; README.md</code></pre><h2>Stage and commit</h2><p>Add files to the staging area — one file, or everything:</p><pre><code>git add &lt;filename&gt;
+git add .</code></pre><p>Then commit with a descriptive message:</p><pre><code>git commit -m &quot;Initial Commit!&quot;</code></pre><h2>Connect a remote repository</h2><p>Create a new repository on GitHub, GitLab or Bitbucket. New repositories often still use “master” as the default branch; the community convention is now “main”:</p><pre><code>git branch -M main
+git remote add origin &lt;remote_repository_url&gt;
+git push -u origin main</code></pre><p>You can also create the remote first and clone it locally with git clone &lt;remote_repository_url&gt;. That’s it — your Unity project is now under version control.</p><h2>Cheat sheet</h2><h3>Getting &amp; creating projects</h3><div class="cmds"><div><code>git init</code><span>Initialize a local Git repository</span></div><div><code>git clone &lt;url&gt;</code><span>Create a local copy of a remote repository</span></div></div><h3>Basic snapshotting</h3><div class="cmds"><div><code>git status</code><span>Check status</span></div><div><code>git add &lt;file&gt;</code><span>Add a file to the staging area</span></div><div><code>git add -A</code><span>Add all new and changed files</span></div><div><code>git commit -m &quot;message&quot;</code><span>Commit changes</span></div><div><code>git rm -r &lt;file&gt;</code><span>Remove a file (or folder)</span></div></div><h3>Branching &amp; merging</h3><div class="cmds"><div><code>git branch</code><span>List branches (* = current)</span></div><div><code>git branch -a</code><span>List local and remote branches</span></div><div><code>git branch &lt;name&gt;</code><span>Create a new branch</span></div><div><code>git branch -d &lt;name&gt;</code><span>Delete a branch</span></div><div><code>git push origin --delete &lt;name&gt;</code><span>Delete a remote branch</span></div><div><code>git checkout -b &lt;name&gt;</code><span>Create a branch and switch to it</span></div><div><code>git checkout -b &lt;name&gt; origin/&lt;name&gt;</code><span>Clone a remote branch and switch to it</span></div><div><code>git branch -m &lt;old&gt; &lt;new&gt;</code><span>Rename a local branch</span></div><div><code>git checkout &lt;name&gt;</code><span>Switch to a branch</span></div><div><code>git checkout -</code><span>Switch to the last branch</span></div><div><code>git checkout -- &lt;file&gt;</code><span>Discard changes to a file</span></div><div><code>git merge &lt;name&gt;</code><span>Merge a branch into the active branch</span></div><div><code>git stash</code><span>Stash changes in a dirty working directory</span></div><div><code>git stash clear</code><span>Remove all stashed entries</span></div></div><h3>Sharing &amp; updating</h3><div class="cmds"><div><code>git push origin &lt;name&gt;</code><span>Push a branch</span></div><div><code>git push -u origin &lt;name&gt;</code><span>Push and remember the branch</span></div><div><code>git push</code><span>Push to the remembered branch</span></div><div><code>git pull</code><span>Update to the newest commit</span></div><div><code>git pull origin &lt;name&gt;</code><span>Pull changes from a branch</span></div><div><code>git remote add origin &lt;url&gt;</code><span>Add a remote repository</span></div><div><code>git remote set-url origin &lt;url&gt;</code><span>Change the remote URL</span></div></div><h3>Inspection &amp; comparison</h3><div class="cmds"><div><code>git log</code><span>View changes</span></div><div><code>git log --summary</code><span>View changes (detailed)</span></div><div><code>git log --oneline</code><span>View changes (briefly)</span></div><div><code>git diff &lt;source&gt; &lt;target&gt;</code><span>Preview changes before merging</span></div></div><p>I can’t cover every Git command here, but these are the ones you’ll use daily. Happy coding! (Cheat sheet inspired by Joshnh’s git-commands repo.)</p></div>
+<div class="end"><b>Enjoyed this? Let's talk shop.</b><span style="display:flex;gap:10px;flex-wrap:wrap"><a class="back" href="blog.html">← All posts</a><a class="cta2" href="contact.html">✉ Contact</a></span></div></article>
+<iframe class="rx-ft" src="footer.html" title="Footer" scrolling="no"></iframe>
+</body></html>
