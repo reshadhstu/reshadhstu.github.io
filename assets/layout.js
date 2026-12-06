@@ -8,6 +8,7 @@ window.SITE = {
   linkedin: 'https://www.linkedin.com/in/reshadhstu/',
   github: 'https://github.com/reshadhstu',
   youtube: 'https://www.youtube.com/@AlienideInteractive',
+  home: 'https://reshadhstu.github.io/', // the one true address of this site (used to detect copies)
   menu: [['index.html', 'Home'], ['works.html', 'Works'], ['blog.html', 'Blog'], ['contact.html', 'Contact']],
 };
 
@@ -23,6 +24,24 @@ window.SITE = {
   var page = (location.pathname.split('/').pop() || 'index.html').replace(/^post\.html$/, 'blog.html');
   var svg = function (k) { return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + I[k] + '"/></svg>'; };
   var menu = function (cls) { return S.menu.map(function (m) { return '<a href="' + m[0] + '"' + (cls && m[0] === page ? ' class="on"' : '') + '>' + m[1] + '</a>'; }).join(''); };
+
+  /* ===== Copy protection (deterrents) ===== */
+  // 1) Copied site? If this page is served from any other domain, show a banner pointing to the original.
+  var okHost = /^(reshadhstu\.github\.io|localhost|127\.0\.0\.1|\[::1\])$/i.test(location.hostname) || location.protocol === 'file:';
+  if (!okHost) {
+    var warn = function () {
+      if (document.getElementById('rx-orig')) return;
+      var b = document.createElement('div'); b.id = 'rx-orig';
+      b.innerHTML = 'This is an unauthorised copy of <a href="' + S.home + '">' + S.name + '\'s portfolio</a>. View the original at <a href="' + S.home + '">' + S.home.replace(/^https?:\/\/|\/$/g, '') + '</a>.';
+      b.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:2147483647;padding:12px 16px;background:#ff2bd6;color:#fff;font:600 14px/1.4 system-ui,sans-serif;text-align:center';
+      document.body.appendChild(b);
+    };
+    document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', warn) : warn();
+  }
+  // 2) Images: no right-click "Save image" and no dragging them out. Text stays selectable so recruiters can copy your email.
+  document.addEventListener('contextmenu', function (e) { if (e.target.closest && e.target.closest('img,picture,.cv,.ic')) e.preventDefault(); });
+  document.addEventListener('dragstart', function (e) { if (e.target.tagName === 'IMG') e.preventDefault(); });
+
   window.RX = {
     nav: function () {
       document.currentScript.insertAdjacentHTML('afterend', '<header class="rx-nav"><div class="rx-in"><a class="rx-lg" href="index.html" aria-label="Portfolio home"><img src="assets/logo.svg" alt="" width="38" height="40"><span>PORTFOLIO</span></a><nav class="rx-ln">' + menu(1) + '</nav></div></header>');
@@ -38,7 +57,7 @@ window.SITE = {
         '<a style="--k:#ff2bd6" href="' + S.youtube + '" target="_blank" rel="noopener" aria-label="YouTube">' + svg('yt') + '</a>' +
         '<a style="--k:#ffd84d" href="mailto:' + S.email + '" aria-label="Email">' + svg('ml') + '</a>' +
         '</div><p class="rx-tg">' + S.email + '<br>' + S.phone + '</p></div>' +
-        '<div class="rx-cp"><span>© ' + new Date().getFullYear() + ' ' + S.name + ' · ' + S.location + '</span><span>Crafted with <b>Unity energy</b> &amp; neon ⚡</span></div>' +
+        '<div class="rx-cp"><span>© ' + new Date().getFullYear() + ' ' + S.name + '. All rights reserved. · ' + S.location + '</span><span>Crafted with <b>Unity energy</b> &amp; neon ⚡</span></div>' +
         '</div></footer>');
     },
   };
