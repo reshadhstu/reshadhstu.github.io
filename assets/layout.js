@@ -41,6 +41,28 @@ window.SITE = {
   // 2) Images: no right-click "Save image" and no dragging them out. Text stays selectable so recruiters can copy your email.
   document.addEventListener('contextmenu', function (e) { if (e.target.closest && e.target.closest('img,picture,.cv,.ic')) e.preventDefault(); });
   document.addEventListener('dragstart', function (e) { if (e.target.tagName === 'IMG') e.preventDefault(); });
+  // 3) Block the usual "save page / view source / DevTools" shortcuts (Ctrl/Cmd+S, Ctrl/Cmd+U, F12, Ctrl+Shift+I/J/C, Cmd+Opt+I/J/C).
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase(), m = e.ctrlKey || e.metaKey;
+    if (k === 'f12' || (m && (k === 's' || k === 'u')) || (m && (e.shiftKey || e.altKey) && (k === 'i' || k === 'j' || k === 'c'))) e.preventDefault();
+  });
+  // 4) Long text copied from the site carries a credit line. Short copies (an email, a project name) stay clean.
+  document.addEventListener('copy', function (e) {
+    var t = String(window.getSelection() || '');
+    if (t.length < 120 || !e.clipboardData) return;
+    e.clipboardData.setData('text/plain', t + '\n\n— Source: ' + S.name + ', ' + S.home + ' (© All rights reserved)');
+    e.preventDefault();
+  });
+  // 5) Embedded inside someone else's site (iframe)? Hide the page and offer a link to the original instead.
+  var framed = false; try { framed = window.top !== window.self && window.top.location.hostname !== location.hostname; } catch (x) { framed = true; }
+  if (framed) {
+    document.documentElement.style.visibility = 'hidden';
+    var fb = function () {
+      document.body.innerHTML = '<p style="font:600 16px system-ui,sans-serif;text-align:center;padding:40px;color:#fff;background:#0b0a14">View this portfolio on the original site: <a style="color:#00f0ff" target="_top" href="' + S.home + '">' + S.home + '</a></p>';
+      document.documentElement.style.visibility = 'visible';
+    };
+    document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', fb) : fb();
+  }
 
   window.RX = {
     nav: function () {
