@@ -53,4 +53,5 @@ Static files on GitHub's CDN, local WebP images, lazy-loaded thumbnails, no ifra
 - Footer shows "© year Reshad Bin Kibria. All rights reserved." on every page.
 - If the site is ever served from another domain, a pink banner links visitors back to the original (`assets/layout.js`, `home:` setting).
 - Images can't be right-click-saved or dragged out; project screenshots carry a small `reshadhstu.github.io` watermark.
+- Save page / view source / DevTools shortcuts are blocked; long text copied from the site gets a credit line; the site refuses to show inside another site's iframe.
 - Each page has a hidden fingerprint comment (`RBK-PF-7f3a9c2e`) — search for it to prove a copy came from here.
