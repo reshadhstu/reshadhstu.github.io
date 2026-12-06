@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html><head><meta charset="utf-8"><meta name="format-detection" content="telephone=no,email=no,address=no"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Original: https://reshadhstu.github.io/ · © Reshad Bin Kibria · RBK-PF-7f3a9c2e · All rights reserved. -->
+<html><head><meta charset="utf-8"><meta name="author" content="Reshad Bin Kibria"><meta name="copyright" content="© Reshad Bin Kibria. All rights reserved."><meta name="format-detection" content="telephone=no,email=no,address=no"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{--c:#00f0ff;--m:#ff2bd6;--v:#8b5cff;--y:#ffd84d;--F:Orbitron,'Segoe UI',system-ui,sans-serif}
@@ -84,7 +85,7 @@ function mdToHtml(src){
   var slug=new URLSearchParams(location.search).get('p'),p=POSTS.filter(function(x){return x.slug===slug})[0];
   var T=document.getElementById('pt');
   if(!p){T.textContent='Post not found';return}
-  document.title=p.title+' — Reshad Bin Kibria';var md=document.querySelector('meta[name=description]');if(md)md.content=p.subtitle+' — '+p.title;var cl=document.querySelector('link[rel=canonical]');if(cl)cl.href=location.origin+'/post.html?p='+encodeURIComponent(slug);T.textContent=p.title;
+  document.title=p.title+' — Reshad Bin Kibria';var md=document.querySelector('meta[name=description]');if(md)md.content=p.subtitle+' — '+p.title;var cl=document.querySelector('link[rel=canonical]');if(cl)cl.href='https://reshadhstu.github.io/post.html?p='+encodeURIComponent(slug);T.textContent=p.title;
   document.getElementById('pm').textContent=p.date+' · '+p.read;
   if(p.cover){var c=document.getElementById('pc');c.src=p.cover;c.hidden=false}
   fetch('posts/'+slug+'.md').then(function(r){return r.text()}).then(function(t){document.getElementById('pb').innerHTML=mdToHtml(t)});

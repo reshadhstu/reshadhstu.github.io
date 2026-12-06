@@ -47,3 +47,10 @@ Static files on GitHub's CDN, local WebP images, lazy-loaded thumbnails, no ifra
 - `sitemap.xml` lists every page — **when you add a blog post, add its URL there too** (`https://reshadhstu.github.io/post.html?p=<slug>`).
 - `robots.txt` points Google to the sitemap.
 - Each page has its own title, description and social-preview image (`images/og-card.jpg`); the home page has structured data (Person) linking LinkedIn, GitHub, Stack Overflow and YouTube.
+
+## Copy protection
+- `LICENSE` — all rights reserved (this is not open source).
+- Footer shows "© year Reshad Bin Kibria. All rights reserved." on every page.
+- If the site is ever served from another domain, a pink banner links visitors back to the original (`assets/layout.js`, `home:` setting).
+- Images can't be right-click-saved or dragged out; project screenshots carry a small `reshadhstu.github.io` watermark.
+- Each page has a hidden fingerprint comment (`RBK-PF-7f3a9c2e`) — search for it to prove a copy came from here.
